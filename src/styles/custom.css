@@ -1,0 +1,44 @@
+/* Custom CSS carried over from the Webflow page <head> (index) */
+
+/* Pagination wrapper */
+.swiper-pagination-horizontal {
+  bottom: 25px !important;
+}
+.swiper-pagination {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  gap: 12px;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+/* Each line */
+.swiper-pagination-bullet {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  opacity: 1;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+/* Active line */
+.swiper-pagination-bullet-active {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Word-by-word scroll reveal */
+[text-split] {
+  opacity: 0;
+}
+html.w-editor [text-split] {
+  opacity: 1;
+}
+.word {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  transform-origin: bottom;
+}

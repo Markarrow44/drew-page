@@ -1,0 +1,30 @@
+---
+import PlusIcon from './PlusIcon.astro';
+import faq from '../data/faq.json';
+---
+<div id="faq" class="wrapper n">
+  <div class="section-main div-centered">
+    <h3>FREQUENTLY ASKED QUESTIONS</h3>
+    <div class="spacer-24"></div>
+    <p class="text-gray">Everything you need to know about our custom residential and renovation remodeling services</p>
+    <div class="spacer-40"></div>
+    {faq.map((item) => (
+      <>
+        <div class="faq">
+          <div class="faq-indi">
+            <div data-w-id={item.wid} class="faq-q">
+              <h4 class="not-caps">{item.q}</h4>
+              <div class="w-embed"><PlusIcon /></div>
+            </div>
+            <div style="height:0px" class="faq-a">
+              <p class="faq-an">{item.a}</p>
+            </div>
+          </div>
+          {item.trailingSpacer && <div class="spacer-16"></div>}
+        </div>
+        {!item.trailingSpacer && <div class="spacer-16"></div>}
+      </>
+    ))}
+    <div class="spacer-80"></div>
+  </div>
+</div>

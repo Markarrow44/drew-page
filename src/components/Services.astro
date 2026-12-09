@@ -1,0 +1,29 @@
+---
+import services from '../data/services.json';
+---
+<div id="services" class="wrapper n">
+  <div class="section-main div-centered">
+    <div class="_2x1grid _1">
+      <h3 id="w-node-_47e3dc8c-cce1-13f1-4301-1a1f8a377e30-62acbf34">Discover our services</h3>
+      <p id="w-node-_01a9b323-bdc3-72f5-1530-b5017fd4a9fc-62acbf34" class="text-gray lh-160 max-504">We approach every project with thoughtful attention, genuine care, and a commitment to delivering exceptional quality.</p>
+    </div>
+    <div class="spacer-32"></div>
+    <div class="swiper new">
+      <div class="swiper-wrapper">
+        {services.map((s) => (
+          <div class="swiper-slide">
+            <div class="service-h">
+              <img src={s.src} srcset={s.srcset} sizes={s.sizes} width={s.width} alt={s.alt ?? ''} loading="lazy" />
+              <div class="spacer-24"></div>
+              <h4>{s.title}</h4>
+              <div class="spacer-8"></div>
+              <p class="text-gray lh-160">{s.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="spacer-16"></div>
+    <a href="#contact" class="btn is-secondary w-button">Contact us</a>
+  </div>
+</div>
