@@ -1,30 +1,48 @@
 ---
 import PlusIcon from './PlusIcon.astro';
-import faq from '../data/faq.json';
+import EditAdd from './EditAdd.astro';
+import { text, list, item } from '../lib/edit';
+const { data } = Astro.props as { data: any };
+const l = Astro.locals;
+const p = 'home:faq';
 ---
 <div id="faq" class="wrapper n">
   <div class="section-main div-centered">
-    <h3>FREQUENTLY ASKED QUESTIONS</h3>
+    <h3 {...text(l, `${p}.title`)}>{data.title}</h3>
     <div class="spacer-24"></div>
-    <p class="text-gray">Everything you need to know about our custom residential and renovation remodeling services</p>
+    <p class="text-gray" {...text(l, `${p}.intro`)}>{data.intro}</p>
     <div class="spacer-40"></div>
-    {faq.map((item) => (
-      <>
-        <div class="faq">
+    <div class="faq-list" {...list(l, `${p}.items`, 'question')}>
+      {data.items.map((f: any, i: number) => (
+        <div class="faq" {...item(l, i)}>
           <div class="faq-indi">
-            <div data-w-id={item.wid} class="faq-q">
-              <h4 class="not-caps">{item.q}</h4>
-              <div class="w-embed"><PlusIcon /></div>
-            </div>
-            <div style="height:0px" class="faq-a">
-              <p class="faq-an">{item.a}</p>
+            <h4 class="not-caps faq-heading">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls={`faq-a-${i}`}>
+                <span {...text(l, `${p}.items.${i}.q`)}>{f.q}</span>
+                <span class="faq-icon"><PlusIcon /></span>
+              </button>
+            </h4>
+            <div class="faq-a" id={`faq-a-${i}`}>
+              <p class="faq-an" {...text(l, `${p}.items.${i}.a`)}>{f.a}</p>
             </div>
           </div>
-          {item.trailingSpacer && <div class="spacer-16"></div>}
         </div>
-        {!item.trailingSpacer && <div class="spacer-16"></div>}
-      </>
-    ))}
+      ))}
+    </div>
+    <EditAdd path={`${p}.items`} label="question" />
     <div class="spacer-80"></div>
   </div>
 </div>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll<HTMLButtonElement>('.faq-q').forEach((q) => {
+    const a = q.parentElement!.nextElementSibling as HTMLElement;
+    q.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).isContentEditable) return;
+      const open = q.getAttribute('aria-expanded') !== 'true';
+      q.setAttribute('aria-expanded', String(open));
+      a.style.height = open ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+</script>

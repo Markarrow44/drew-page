@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
+import EditAdd from '../components/EditAdd.astro';
+import GalleryIcon from '../components/GalleryIcon.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { orderedProjects, type Docs } from '../lib/content';
+import { text, list, item, imgAttrs, src, editing } from '../lib/edit';
+import '../styles/portfolio.css';
+
+const { docs } = Astro.props as { docs: Docs };
+const pf = docs.portfolio;
+const l = Astro.locals;
+// The portfolio shows the projects listed in portfolio.projects, in that order
+const shown = orderedProjects(docs).filter((p) => pf.projects.includes(p.slug));
+---
+
+<!-- wfPage reuses the home page id so the Webflow navbar interactions keep working -->
+<Layout title={pf.seo.title} description={pf.seo.description} wfPage="6952fc0c972c39c262acbf34" bodyClass="is-bg-white" docs={docs}>
+  <Navbar current="portfolio" />
+  <Hero data={pf.hero} path="portfolio:hero" variant="portfolio" />
+
+  <div class="wrapper">
+    <div class="section-main centered">
+      <div class="spacer-64"></div>
+      <h2 class="all-caps text-aligncenter" {...text(l, 'portfolio:title')}>{pf.title}</h2>
+      <div class="spacer-64"></div>
+      <div class="portfolio-rows" {...list(l, 'portfolio:projects', 'project')}>
+        {shown.map(({ slug, doc }, i) => {
+          const d = `projects/${slug}`;
+          return (
+            <div class="portfolio-row" {...item(l, pf.projects.indexOf(slug))}>
+              {i > 0 && <div class="spacer-80 mobile-24"></div>}
+              <div class="_2x1-spec">
+                <button
+                  type="button"
+                  class="h-386 gallery-trigger"
+                  data-gallery={JSON.stringify(doc.gallery.map((g: any) => ({ ...g, src: src(l, g) })))}
+                  data-title={doc.title}
+                  aria-label={`${pf.galleryLabel}: ${doc.title}, ${doc.gallery.length} photos`}
+                >
+                  <img {...imgAttrs(l, doc.cover, `${d}:cover`)} loading="lazy" class="img-full _1" />
+                  <div class="click-gallery">
+                    <GalleryIcon />
+                    <div class="all-caps is-white is-bold" {...text(l, 'portfolio:galleryLabel')}>{pf.galleryLabel}</div>
+                  </div>
+                </button>
+                <div>
+                  <div class="category-block"><div {...text(l, `${d}:category`)}>{doc.category}</div></div>
+                  <div class="spacer-16"></div>
+                  <h3 {...text(l, `${d}:title`)}>{doc.title}</h3>
+                  <div class="spacer-24"></div>
+                  <p class="text-gray lh-160" {...text(l, `${d}:summary`)}>{doc.summary}</p>
+                  <div class="spacer-24"></div>
+                  <a href={`/projects/${slug}`} class="btn is-secondary w-button" {...text(l, 'portfolio:detailsButton')}>{pf.detailsButton}</a>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {editing(l) && <button type="button" class="ed-add" data-edit-new-project>+ New project</button>}
+    </div>
+  </div>
+
+  <div class="spacer-110"></div>
+  <div class="wrapper">
+    <div class="section-main">
+      <div class="c2a-block">
+        <div class="max-627">
+          <h2 class="text-aligncenter" {...text(l, 'portfolio:cta.title')}>{pf.cta.title}</h2>
+          <div class="ver-line"></div>
+          <div class="flex-ver">
+            <p class="text-gray lh-160 max-449 text-aligncenter" {...text(l, 'portfolio:cta.text')}>{pf.cta.text}</p>
+            <div class="spacer-16"></div>
+            <a href="/index.html#contact" class="btn is-secondary w-button" {...text(l, 'portfolio:cta.button')}>{pf.cta.button}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="spacer-40"></div>
+
+  <Footer data={docs.site.footer} current="portfolio" />
+  <Lightbox />
+</Layout>

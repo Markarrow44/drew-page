@@ -1,0 +1,206 @@
+{
+  "seo": {
+    "title": "Brydon Homes | Custom Home Builds & Remodels, Charlotte NC",
+    "description": "Discover custom home builds, kitchen & bath remodels, additions, and outdoor living spaces with dedicated project management in the greater Charlotte region."
+  },
+  "hero": {
+    "title": "Where craftsmanship meets creativity.",
+    "subtitle": "Building custom homes and renovations in Charlotte, NC with precision and integrity.",
+    "image": {
+      "src": "/images/brydon-homes-hero.webp",
+      "alt": ""
+    },
+    "primaryButton": "CONTACT US",
+    "secondaryButton": "OUR SERVICES"
+  },
+  "beliefs": {
+    "label": "our beliefs",
+    "quote": "We believe that a home is more than just sticks and bricks; it's a reflection of your lifestyle and a sanctuary to escape the hustle and bustle of the outside world.",
+    "name": "Drew Brydon",
+    "role": "Owner"
+  },
+  "intro": {
+    "slides": [
+      {
+        "src": "/images/Drew-exterior.webp",
+        "srcset": "/images/Drew-exterior-p-500.webp 500w, /images/Drew-exterior-p-800.webp 800w, /images/Drew-exterior-p-1080.webp 1080w, /images/Drew-exterior-p-1600.webp 1600w, /images/Drew-exterior-p-2000.webp 2000w, /images/Drew-exterior-p-2600.webp 2600w, /images/Drew-exterior.webp 2614w",
+        "sizes": "(max-width: 2614px) 100vw, 2614px",
+        "alt": "Exterior view of a custom house built in Charlotte NC"
+      },
+      {
+        "src": "/images/Drew-bedroom.webp",
+        "srcset": "/images/Drew-bedroom-p-500.webp 500w, /images/Drew-bedroom-p-800.webp 800w, /images/Drew-bedroom-p-1080.webp 1080w, /images/Drew-bedroom-p-1600.webp 1600w, /images/Drew-bedroom-p-2000.webp 2000w, /images/Drew-bedroom-p-2600.webp 2600w, /images/Drew-bedroom.webp 2614w",
+        "sizes": "(max-width: 2614px) 100vw, 2614px",
+        "alt": "A bedroom with large windows and curtains"
+      },
+      {
+        "src": "/images/Drew-kitchen.webp",
+        "srcset": "/images/Drew-kitchen-p-500.webp 500w, /images/Drew-kitchen-p-800.webp 800w, /images/Drew-kitchen-p-1080.webp 1080w, /images/Drew-kitchen-p-1600.webp 1600w, /images/Drew-kitchen-p-2000.webp 2000w, /images/Drew-kitchen-p-2600.webp 2600w, /images/Drew-kitchen.webp 2614w",
+        "sizes": "(max-width: 2614px) 100vw, 2614px",
+        "alt": "A renovated kitchen with island and chairs, hanging lights and new appliances"
+      },
+      {
+        "src": "/images/Drew-bathroom.webp",
+        "srcset": "/images/Drew-bathroom-p-500.webp 500w, /images/Drew-bathroom-p-800.webp 800w, /images/Drew-bathroom-p-1080.webp 1080w, /images/Drew-bathroom-p-1600.webp 1600w, /images/Drew-bathroom-p-2000.webp 2000w, /images/Drew-bathroom-p-2600.webp 2600w, /images/Drew-bathroom.webp 2614w",
+        "sizes": "(max-width: 2614px) 100vw, 2614px",
+        "alt": "Bathroom mirror and sink with light fixtures"
+      }
+    ],
+    "title": "Committed to creating the home you’ve always envisioned.",
+    "body": "<p>Every project we take on is shaped by thoughtful planning, clear communication, and a commitment to exceptional craftsmanship.</p><p>From kitchen updates to major additions and full-home renovations, we bring the same care and precision to every build. Serving Charlotte and surrounding neighborhoods—including South Charlotte, Foxcroft, Cotswold, Myers Park, SouthPark, and select Lake Norman areas—we create homes designed to stand the test of time.</p><p>While we don’t offer in-house design, we work closely with top architects and designers. Whether you already have a team or need recommendations, we ensure a seamless process and deliver beautiful, enduring spaces.</p>",
+    "button": "Contact us"
+  },
+  "about": {
+    "title": "The Story Behind Brydon Homes, LLC",
+    "body": "<p>I’m Drew Brydon, founder and licensed general contractor of Brydon Homes, dedicated to bringing your dream home to life. As a native Charlottean, I’m grateful for the opportunity to help shape the city I love through thoughtful, timeless residential design.</p><p>My journey into homebuilding began over a decade ago with a passion for outdoor living spaces. After college, I spent a few years in the corporate world but quickly realized that building—not boardrooms—is what truly motivates me. I shifted gears in my early twenties, starting with decks and patios, and soon connected with a local custom builder who introduced me to the world of luxury homes. That experience set the foundation for the craftsmanship, standards, and attention to detail that define Brydon Homes today.</p>",
+    "button": "Contact us",
+    "image": {
+      "src": "/images/Frame-1171276101-1.webp",
+      "alt": "Drew Brydon, founder of Brydon Homes"
+    }
+  },
+  "services": {
+    "title": "Discover our services",
+    "intro": "We approach every project with thoughtful attention, genuine care, and a commitment to delivering exceptional quality.",
+    "items": [
+      {
+        "title": "Custom New Home Builds",
+        "text": "We partner closely with your architect and design team to bring plans to life with precision, craftsmanship, & a seamless construction process from start to finish.",
+        "image": {
+          "src": "/images/service-image-1.webp",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Kitchen & Bathroom Remodels",
+        "text": "High-impact, detail-driven renovations that elevate the spaces you use most.",
+        "image": {
+          "src": "/images/Drew-5.webp",
+          "alt": "Open kitchen floor plan with interior design elemetns",
+          "srcset": "/images/Drew-5-p-500.webp 500w, /images/Drew-5-p-800.webp 800w, /images/Drew-5.webp 838w",
+          "sizes": "(max-width: 479px) 100vw, 419px"
+        }
+      },
+      {
+        "title": "Whole-Home Renovations",
+        "text": "Transform your existing home with comprehensive updates that enhance flow, function, and overall value.",
+        "image": {
+          "src": "/images/whole-home.webp",
+          "alt": "Large double door front entrance leading into a hallway",
+          "srcset": "/images/whole-home-p-500.webp 500w, /images/whole-home-p-800.webp 800w, /images/whole-home.webp 838w",
+          "sizes": "(max-width: 479px) 100vw, 419px"
+        }
+      },
+      {
+        "title": "Additions & Expansions",
+        "text": "Seamlessly integrate new square footage—primary suites, second stories, garage additions, bonus rooms, and more.",
+        "image": {
+          "src": "/images/additions-and-expansios.webp",
+          "alt": "A custom wooden bookshelf",
+          "srcset": "/images/additions-and-expansios-p-500.webp 500w, /images/additions-and-expansios-p-800.webp 800w, /images/additions-and-expansios.webp 838w",
+          "sizes": "(max-width: 479px) 100vw, 419px"
+        }
+      },
+      {
+        "title": "Outdoor Living Spaces",
+        "text": "Porches, decks, patios, screened rooms, and backyard retreats that extend your home’s livable footprint.",
+        "image": {
+          "src": "/images/Drew-3.webp",
+          "alt": "A custom wine cellar in a beautiful renovated home",
+          "srcset": "/images/Drew-3-p-500.webp 500w, /images/Drew-3-p-800.webp 800w, /images/Drew-3.webp 838w",
+          "sizes": "(max-width: 479px) 100vw, 419px"
+        }
+      },
+      {
+        "title": "ADUs & Detached Structures",
+        "text": "Accessory dwelling units, garages, workshops, and backyard studios designed with the same level of craftsmanship as our homes.",
+        "image": {
+          "src": "/images/Drew-6.webp",
+          "alt": "Custom library bookshelf",
+          "srcset": "/images/Drew-6-p-500.webp 500w, /images/Drew-6-p-800.webp 800w, /images/Drew-6.webp 838w",
+          "sizes": "(max-width: 479px) 100vw, 419px"
+        }
+      },
+      {
+        "title": "Project Management & Design Coordination",
+        "text": "Guiding you through selections, timelines, permitting, and construction to ensure a smooth, transparent experience.",
+        "image": {
+          "src": "/images/Drew-4.webp",
+          "alt": "New appliances, with custom shelving for a new kitchen",
+          "srcset": "/images/Drew-4-p-500.webp 500w, /images/Drew-4-p-800.webp 800w, /images/Drew-4.webp 838w",
+          "sizes": "(max-width: 479px) 100vw, 419px"
+        }
+      }
+    ],
+    "button": "Contact us"
+  },
+  "highlights": {
+    "title": "Highlights from our latest projects",
+    "button": "View More",
+    "items": [
+      {
+        "title": "Guest space reimagined",
+        "text": "We elevated the space with thoughtful design updates, functional improvements, and refined finishes.",
+        "image": {
+          "src": "/images/Frame-1171276094-1.webp",
+          "srcset": "/images/Frame-1171276094-1-p-500.webp 500w, /images/Frame-1171276094-1-p-800.webp 800w, /images/Frame-1171276094-1-p-1080.webp 1080w, /images/Frame-1171276094-1.webp 1287w",
+          "sizes": "(max-width: 1287px) 100vw, 1287px",
+          "alt": "Guest room with custom bunkbeds and furniture"
+        }
+      },
+      {
+        "title": "Laundry Room Reimagined",
+        "text": "Laundry doesn’t have to feel like a chore. We redesign the space to bring warmth, clarity, and simplicity.",
+        "image": {
+          "src": "/images/Frame-1171276094-2.webp",
+          "srcset": "/images/Frame-1171276094-2-p-500.webp 500w, /images/Frame-1171276094-2-p-800.webp 800w, /images/Frame-1171276094-2-p-1080.webp 1080w, /images/Frame-1171276094-2.webp 1287w",
+          "sizes": "(max-width: 1287px) 100vw, 1287px",
+          "alt": "Laundry room with new shelves, sink, and appliances"
+        }
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "Have a project you would like to discuss? We would love to hear from you and make your dream a reality.",
+    "button": "Submit",
+    "successMessage": "Thank you! Your submission has been received!",
+    "errorMessage": "Oops! Something went wrong while submitting the form.",
+    "image": {
+      "src": "/images/Frame-1171276101-2.webp",
+      "srcset": "/images/Frame-1171276101-2-p-500.webp 500w, /images/Frame-1171276101-2-p-800.webp 800w, /images/Frame-1171276101-2-p-1080.webp 1080w, /images/Frame-1171276101-2.webp 1454w",
+      "sizes": "(max-width: 1454px) 100vw, 1454px",
+      "alt": "Renovated dining area with tables, chairs, light fixtures and a bar"
+    }
+  },
+  "faq": {
+    "title": "FREQUENTLY ASKED QUESTIONS",
+    "intro": "Everything you need to know about our custom residential and renovation remodeling services",
+    "items": [
+      {
+        "q": "How early should I involve Brydon Homes in my project?",
+        "a": "As early as possible. Whether you're interviewing architects or refining plans, bringing us in early helps with budgeting, feasibility, and overall planning."
+      },
+      {
+        "q": "Do you provide design services?",
+        "a": "We do not offer in-house architectural design, but we work closely with top architects and interior designers. We’re happy to recommend and collaborate with your design team to bring your plans to life."
+      },
+      {
+        "q": "What areas do you serve?",
+        "a": "We primarily build in Charlotte and surrounding areas, including South Charlotte, Foxcroft, Cotswold, Myers Park, SouthPark, and select Lake Norman locations."
+      },
+      {
+        "q": "What’s the first step in getting started?",
+        "a": "Reach out through our contact form or give us a call. We’ll schedule an initial consultation to discuss your project, timeline, goals, and next steps."
+      },
+      {
+        "q": "Do you offer warranties?",
+        "a": "Yes. Every project comes with a standard builder’s warranty, and we stand behind our craftsmanship long after the job is complete."
+      },
+      {
+        "q": "Do you work with interior designers?",
+        "a": "Regularly. Whether you have a designer or need a referral, we coordinate closely with them to ensure design intent is executed beautifully."
+      }
+    ]
+  }
+}

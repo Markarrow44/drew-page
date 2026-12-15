@@ -1,14 +1,34 @@
 ---
+import { text, image, src } from '../lib/edit';
+interface Props {
+  data: any;
+  /** content path, e.g. "home:hero" */
+  path: string;
+  /** portfolio-style hero with a dark gradient over the photo */
+  variant?: 'home' | 'portfolio';
+}
+const { data, path, variant = 'home' } = Astro.props;
+const l = Astro.locals;
+const url = src(l, data.image);
+const style =
+  variant === 'portfolio'
+    ? `background-image: linear-gradient(88deg, #000000b3, #0003), url("${url}")`
+    : `background-image: url("${url}")`;
 ---
-<div id="home" class="wrapper hero">
+<div
+  id="home"
+  class:list={['wrapper hero', { portfolio: variant === 'portfolio' }]}
+  style={url ? style : undefined}
+  {...image(l, `${path}.image`, variant === 'portfolio' ? 'bg-gradient' : 'bg')}
+>
   <div class="section-main">
-    <h1 class="is-white max-1000">Where craftsmanship meets creativity.</h1>
+    <h1 class="is-white max-1000" {...text(l, `${path}.title`)}>{data.title}</h1>
     <div class="spacer-16"></div>
-    <h2 class="text-20px is-white max-400 _1">Building custom homes and renovations in Charlotte, NC with precision and integrity.</h2>
+    <h2 class="text-20px is-white max-400 _1" {...text(l, `${path}.subtitle`)}>{data.subtitle}</h2>
     <div class="spacer-40"></div>
     <div class="flex-hor">
-      <a href="#email-form" class="btn is-secondary w-button">CONTACT US</a>
-      <a href="#services" class="btn w-button">OUR SERVICES</a>
+      <a href="/#contact" class="btn is-secondary mobile-full w-button" {...text(l, `${path}.primaryButton`)}>{data.primaryButton}</a>
+      <a href="/#services" class="btn mobile-full w-button" {...text(l, `${path}.secondaryButton`)}>{data.secondaryButton}</a>
     </div>
   </div>
 </div>

@@ -1,0 +1,68 @@
+---
+// The site editor: renders a page with every text, image and list made editable.
+// GET loads the latest saved content; POST renders unsaved changes (sent by the editor as "draft").
+export const prerender = false;
+import HomeView from '../../views/HomeView.astro';
+import PortfolioView from '../../views/PortfolioView.astro';
+import ProjectView from '../../views/ProjectView.astro';
+import { isLoggedIn, loginRedirect } from '../../lib/auth';
+import { getStorage, StorageError } from '../../lib/storage';
+import { orderedProjects, type Docs } from '../../lib/content';
+import { isDocName } from '../../lib/editor-server';
+
+const page = Astro.params.page ?? 'home';
+if (!isLoggedIn(Astro.cookies)) return loginRedirect(Astro.url);
+if (!(page === 'home' || page === 'portfolio' || /^projects\/[a-z0-9-]+$/.test(page))) {
+  return Astro.redirect('/editor/home');
+}
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+let storage;
+try {
+  storage = getStorage();
+} catch (e) {
+  return new Response((e as Error).message, { status: (e as StorageError).status ?? 500 });
+}
+
+let docs: Docs = {};
+let shas: Record<string, string | null> = {};
+let pending: Record<string, string> = {};
+let deletes: string[] = [];
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const draft = JSON.parse(String(form.get('draft') ?? '{}'));
+  for (const [name, data] of Object.entries(draft.docs ?? {})) if (isDocName(name)) docs[name] = data;
+  shas = draft.shas ?? {};
+  pending = draft.pending ?? {};
+  deletes = (draft.deletes ?? []).filter(isDocName);
+} else {
+  const slugs = page === 'home' ? [] : await storage.listProjects();
+  const names = ['site', ...(page === 'home' ? ['home'] : ['portfolio', ...slugs.map((s) => `projects/${s}`)])];
+  const loaded = await Promise.all(names.map((n) => storage.readDoc(n)));
+  names.forEach((n, i) => {
+    if (loaded[i]) {
+      docs[n] = loaded[i]!.data;
+      shas[n] = loaded[i]!.sha;
+    }
+  });
+}
+
+if (!docs.site || (page === 'home' ? !docs.home : !docs.portfolio)) {
+  return Astro.redirect('/editor/home');
+}
+const slug = page.startsWith('projects/') ? page.slice(9) : '';
+if (slug && !docs[page]) return Astro.redirect('/editor/portfolio');
+
+Astro.locals.edit = {
+  page,
+  pending,
+  remote: storage.remote,
+  shas,
+  deletes,
+  projects: page === 'home' ? [] : orderedProjects(docs).map(({ slug, doc }) => ({ slug, title: doc.title })),
+};
+---
+{page === 'home' && <HomeView docs={docs} />}
+{page === 'portfolio' && <PortfolioView docs={docs} />}
+{slug && <ProjectView docs={docs} slug={slug} />}

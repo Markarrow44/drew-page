@@ -42,3 +42,32 @@ html.w-editor [text-split] {
   margin-bottom: -0.1em;
   transform-origin: bottom;
 }
+
+/* Decorative footer wordmark: rendered via CSS so it is not read out or counted as body text */
+.huge-text[data-text]::before {
+  content: attr(data-text);
+}
+
+/* Paragraph spacing inside editable formatted text */
+.rich-text p { margin: 0; }
+.rich-text p + p { margin-top: 1em; }
+.rich-text a { color: inherit; text-decoration: underline; }
+
+/* FAQ accordion (replaces the Webflow interaction) */
+.faq-list { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  gap: 1rem;
+}
+.faq-a { height: 0; overflow: hidden; transition: height 0.35s ease; }
+.faq-icon { display: inline-flex; flex: none; transition: transform 0.35s ease; }
+.faq-q[aria-expanded='true'] .faq-icon { transform: rotate(45deg); }
+.footer-credit { text-transform: uppercase; font-size: 13px; letter-spacing: 0.04em; }
+.faq-heading { margin: 0; }

@@ -1,0 +1,151 @@
+/* Site editor (only loaded inside /editor) */
+
+html[data-editing] body { padding-top: 52px; }
+html[data-editing] .wrapper.navi { top: 52px; }
+
+.ed-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 52px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.75rem;
+  background: #111;
+  color: #fff;
+  font: 500 14px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  box-shadow: 0 1px 0 #ffffff1f;
+}
+.ed-group { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.ed-brand {
+  background: var(--primary-color);
+  color: #111;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+}
+.ed-select {
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  max-width: 260px;
+}
+.ed-btn {
+  font: inherit;
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ed-btn:hover:not(:disabled) { background: #383838; }
+.ed-btn:disabled { opacity: 0.45; cursor: default; }
+.ed-btn.primary { background: var(--primary-color); color: #111; border-color: var(--primary-color); font-weight: 700; }
+.ed-btn.primary:hover:not(:disabled) { background: #a7d75a; }
+.ed-btn.danger { color: #ffb4ab; }
+.ed-btn.ghost { background: none; border-color: transparent; }
+.ed-status { flex: 1; text-align: center; color: #c9c9cc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-status[data-kind='ok'] { color: var(--primary-color); }
+.ed-status[data-kind='error'] { color: #ffb4ab; white-space: normal; }
+.ed-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.ed-banner {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #111;
+  color: #fff;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px #0005;
+  font: 500 14px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.ed-banner[hidden] { display: none; }
+
+/* editable text */
+.ed-text { outline: 1px dashed transparent; outline-offset: 3px; transition: outline-color 0.15s; cursor: text; }
+.ed-text:hover { outline-color: #8ab84d; }
+.ed-text:focus { outline: 2px solid #8ab84d; }
+.ed-text:empty::before { content: attr(data-placeholder); opacity: 0.45; font-style: italic; }
+[data-edit-img] { outline: 2px dashed transparent; outline-offset: -2px; }
+[data-edit-img]:hover { outline-color: #8ab84d; }
+img[data-edit-img][src=''] { min-height: 180px; background: #e3e3e5; }
+
+/* floating controls */
+.ed-float {
+  position: fixed;
+  z-index: 10001;
+  display: flex;
+  gap: 2px;
+  background: #111;
+  border-radius: 7px;
+  padding: 3px;
+  box-shadow: 0 4px 16px #0004;
+  font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.ed-float[hidden] { display: none; }
+.ed-float button {
+  font: inherit;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  min-width: 30px;
+}
+.ed-float button:hover { background: #333; }
+.ed-float button.danger { color: #ffb4ab; }
+.ed-float button[hidden] { display: none; }
+
+.ed-add {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.7rem 1.4rem;
+  border: 2px dashed #8ab84d;
+  background: #f4faea;
+  color: #2f4d12;
+  border-radius: 999px;
+  font: 700 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.ed-add:hover { background: #e6f3d3; }
+.is-bg-black .ed-add, .black-section .ed-add { background: #1f2a14; color: #d6eeb0; }
+
+.ed-note {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed #8ab84d;
+  background: #f7fbf0;
+  font: 600 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #3d5a1c;
+}
+.ed-note p { margin: 0.5rem 0 0; font: inherit; font-weight: 400; color: #333; }
+
+/* In the editor all FAQ answers are open and every slide can be reached */
+html[data-editing] .faq-a { height: auto !important; }
+html[data-editing] .gallery-trigger, html[data-editing] .project-photo { cursor: default; }
+html[data-editing] [scrub-each-word] .word { opacity: 1 !important; }
+
+@media (max-width: 900px) {
+  .ed-status { display: none; }
+  .ed-btn.ghost:first-of-type { display: none; }
+}

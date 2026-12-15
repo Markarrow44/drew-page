@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Beliefs from '../components/Beliefs.astro';
+import Intro from '../components/Intro.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Portfolio from '../components/Portfolio.astro';
+import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import type { Docs } from '../lib/content';
+
+const { docs } = Astro.props as { docs: Docs };
+const home = docs.home;
+---
+
+<Layout title={home.seo.title} description={home.seo.description} wfPage="6952fc0c972c39c262acbf34" docs={docs}>
+  <Navbar />
+  <Hero data={home.hero} path="home:hero" />
+  <Beliefs data={home.beliefs} />
+  <Intro data={home.intro} />
+  <About data={home.about} />
+  <Services data={home.services} />
+  <Portfolio data={home.highlights} />
+  <Contact data={home.contact} />
+  <Faq data={home.faq} />
+  <Footer data={docs.site.footer} />
+</Layout>
+
+<script>
+  import '../scripts/home.ts';
+</script>

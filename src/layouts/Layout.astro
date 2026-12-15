@@ -5,6 +5,7 @@ import '../styles/site.css';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import '../styles/custom.css';
+import EditorChrome from '../components/editor/EditorChrome.astro';
 
 interface Props {
   title: string;
@@ -14,14 +15,21 @@ interface Props {
   noindex?: boolean;
   /** Optional class for <body>, e.g. is-bg-white */
   bodyClass?: string;
+  /** Content documents used by the page (needed by the editor) */
+  docs?: Record<string, any>;
 }
 
-const { title, description, wfPage, noindex = false, bodyClass } = Astro.props;
+const { title, description, wfPage, noindex = false, bodyClass, docs } = Astro.props;
+const editing = !!Astro.locals.edit;
 const WF_SITE = '6952fc0c972c39c262acbf37';
+
+// Keep the whole site out of search engines. Set to false when the site goes live.
+const SITE_NOINDEX = true;
+const hideFromSearch = SITE_NOINDEX || noindex;
 ---
 
 <!doctype html>
-<html lang="en" data-wf-page={wfPage} data-wf-site={WF_SITE}>
+<html lang="en" data-wf-page={wfPage} data-wf-site={WF_SITE} data-editing={editing ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,7 +41,7 @@ const WF_SITE = '6952fc0c972c39c262acbf37';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     {description && <meta name="twitter:description" content={description} />}
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
@@ -66,5 +74,6 @@ const WF_SITE = '6952fc0c972c39c262acbf37';
       integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
       crossorigin="anonymous"></script>
     <script is:inline src="/js/webflow.js"></script>
+    {editing && docs && <EditorChrome docs={docs} />}
   </body>
 </html>

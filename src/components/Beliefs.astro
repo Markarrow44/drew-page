@@ -1,15 +1,21 @@
 ---
+import { text, editing } from '../lib/edit';
+const { data } = Astro.props as { data: any };
+const l = Astro.locals;
+const p = 'home:beliefs';
 ---
 <div class="wrapper n">
   <div class="section-main div-centered">
-    <div class="all-caps text-16px">our beliefs</div>
+    <div class="all-caps text-16px" {...text(l, `${p}.label`)}>{data.label}</div>
     <div class="spacer-24"></div>
-    <div scrub-each-word="" text-split="" class="filling-text">We believe that a home is more than just sticks and bricks; it&#x27;s a reflection of your lifestyle and a sanctuary to escape the hustle and bustle of the outside world.</div>
+    {editing(l)
+      ? <div class="filling-text" {...text(l, `${p}.quote`)}>{data.quote}</div>
+      : <div scrub-each-word="" text-split="" class="filling-text">{data.quote}</div>}
     <div class="spacer-24"></div>
     <div class="div-centered"><img src="/images/Brydon-Homes_ICON_COLOR-2.webp" loading="lazy" alt="" class="max-50px">
       <div class="spacer-16"></div>
-      <div class="is-bold text-16px">Drew Brydon</div>
-      <div class="is-bold text-16px">Owner</div>
+      <div class="is-bold text-16px" {...text(l, `${p}.name`)}>{data.name}</div>
+      <div class="is-bold text-16px" {...text(l, `${p}.role`)}>{data.role}</div>
     </div>
   </div>
 </div>

@@ -1,0 +1,16 @@
+---
+// Project overview pages are password protected, so they are rendered on request.
+export const prerender = false;
+import ProjectView from '../../views/ProjectView.astro';
+import { docsForPage, getDoc, hasDoc, projectSlugs } from '../../lib/content';
+import { isLoggedIn, loginRedirect } from '../../lib/auth';
+
+const slug = Astro.params.slug ?? '';
+if (!isLoggedIn(Astro.cookies)) return loginRedirect(Astro.url);
+if (!/^[a-z0-9-]+$/.test(slug) || !hasDoc(`projects/${slug}`)) {
+  return new Response('Project not found', { status: 404 });
+}
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const docs = docsForPage(`projects/${slug}`, getDoc, projectSlugs());
+---
+<ProjectView docs={docs} slug={slug} />

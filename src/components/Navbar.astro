@@ -4,36 +4,38 @@ interface Props {
   current?: 'portfolio';
 }
 const { current } = Astro.props;
+// On the home page section links stay in-page; elsewhere they point back to the home page.
+const home = Astro.url.pathname === '/' ? '' : '/index.html';
 ---
 <div>
   <div data-w-id="51a390f8-8e18-1a64-1437-52e17144b5d0" class="wrapper navi">
     <div class="section-main">
       <div data-w-id="51a390f8-8e18-1a64-1437-52e17144b5d2" class="navbar-1">
-        <a id="w-node-_51a390f8-8e18-1a64-1437-52e17144b5d3-7144b5cf" href="/#home" class="w-inline-block"><img src="/images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE.webp" loading="lazy" width="180" sizes="180px" alt="" srcset="/images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-500.webp 500w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-800.webp 800w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-1080.webp 1080w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-1600.webp 1600w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE.webp 2798w"></a>
+        <a id="w-node-_51a390f8-8e18-1a64-1437-52e17144b5d3-7144b5cf" href={`${home}#home`} class="w-inline-block" aria-label="Brydon Homes – home"><img src="/images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE.webp" loading="lazy" width="180" sizes="180px" alt="" srcset="/images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-500.webp 500w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-800.webp 800w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-1080.webp 1080w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE-p-1600.webp 1600w, /images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE.webp 2798w"></a>
         <div id="w-node-_51a390f8-8e18-1a64-1437-52e17144b5d6-7144b5cf" class="navi-links-holder">
-          <a href="/#home" class="navi-link">home</a>
-          <a href="/#about-us" class="navi-link">About</a>
-          <a href="/#services" class="navi-link">Services</a>
+          <a href={`${home}#home`} class="navi-link">home</a>
+          <a href={`${home}#about-us`} class="navi-link">About</a>
+          <a href={`${home}#services`} class="navi-link">Services</a>
           <a href="/portfolio" class={`navi-link${current === 'portfolio' ? ' w--current' : ''}`}>Portfolio</a>
-          <a href="/#faq" class="navi-link">FAQs</a>
+          <a href={`${home}#faq`} class="navi-link">FAQs</a>
         </div>
         <div id="w-node-_01eff8b5-032b-968a-b669-7b4d3a2e6e97-7144b5cf" class="menu-d">
           <div data-w-id="df9b83ff-e0bb-bd39-a6e1-b6767a462fab" data-is-ix2-target="1" class="menu-mobile" data-animation-type="lottie" data-src="/documents/menu.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="0" data-duration="2.32" data-loading="eager" data-ix2-initial-state="0"></div>
           <div data-w-id="b71bfe82-d05d-e693-7859-dd1e596b8279" class="close-trigger"></div>
         </div>
-        <a id="w-node-_418ef1b9-a993-ac4c-7c5a-b3797724b91b-7144b5cf" href="/#contact" class="btn navi w-button">CONTACT US</a>
+        <a id="w-node-_418ef1b9-a993-ac4c-7c5a-b3797724b91b-7144b5cf" href={`${home}#contact`} class="btn navi w-button">CONTACT US</a>
       </div>
     </div>
   </div>
   <div class="wrapper mobile-menu">
     <div class="section-main">
       <div class="navi-links-holder _1">
-        <a href="/#home" class="navi-link">home</a>
-        <a href="/#about-us" class="navi-link">About</a>
-        <a href="/#services" class="navi-link">Services</a>
+        <a href={`${home}#home`} class="navi-link">home</a>
+        <a href={`${home}#about-us`} class="navi-link">About</a>
+        <a href={`${home}#services`} class="navi-link">Services</a>
         <a href="/portfolio" class={`navi-link${current === 'portfolio' ? ' w--current' : ''}`}>Portfolio</a>
-        <a href="/#faq" class="navi-link">FAQs</a>
-        <a href="/#email-form" class="btn is-secondary w-button">CONTACT US</a>
+        <a href={`${home}#faq`} class="navi-link">FAQs</a>
+        <a href={`${home}#email-form`} class="btn is-secondary w-button">CONTACT US</a>
       </div>
     </div>
   </div>

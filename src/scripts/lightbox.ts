@@ -8,7 +8,8 @@ interface Photo {
 
 const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox');
 
-if (dialog) {
+// Not in the editor: there, clicking photos is for editing them
+if (dialog && !document.documentElement.hasAttribute('data-editing')) {
   const img = dialog.querySelector<HTMLImageElement>('.lightbox-img')!;
   const count = dialog.querySelector<HTMLElement>('.lightbox-count')!;
   const thumbs = dialog.querySelector<HTMLElement>('.lightbox-thumbs')!;
@@ -34,7 +35,9 @@ if (dialog) {
   };
 
   const open = (trigger: HTMLElement) => {
-    photos = JSON.parse(trigger.dataset.gallery || '[]');
+    // Photos come from the trigger itself or from a shared JSON block (project page)
+    const shared = trigger.dataset.gallerySrc ? document.querySelector(trigger.dataset.gallerySrc)?.textContent : null;
+    photos = JSON.parse(shared || trigger.dataset.gallery || '[]');
     title = trigger.dataset.title || '';
     if (!photos.length) return;
     opener = trigger;
@@ -54,7 +57,7 @@ if (dialog) {
     );
     dialog.showModal();
     document.documentElement.style.overflow = 'hidden';
-    show(0);
+    show(Number(trigger.dataset.start) || 0);
   };
 
   document.querySelectorAll<HTMLElement>('.gallery-trigger').forEach((t) =>

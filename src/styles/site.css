@@ -1036,7 +1036,8 @@ a {
 }
 
 .text-gray {
-  color: var(--gray-text);
+  /* #878787 (var(--gray-text)) is below WCAG AA contrast; darkened for readability */
+  color: #6b6b6b;
 }
 
 .text-gray.lh-160.max-504 {

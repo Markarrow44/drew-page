@@ -1,0 +1,213 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import EditAdd from '../components/EditAdd.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { orderedProjects, type Docs } from '../lib/content';
+import { text, rich, list, item, image, imgAttrs, src, editing } from '../lib/edit';
+import { sanitizeRich } from '../lib/sanitize';
+import '../styles/portfolio.css';
+import '../styles/project.css';
+
+const { docs, slug } = Astro.props as { docs: Docs; slug: string };
+const d = `projects/${slug}`;
+const p = docs[d];
+const ui = docs.portfolio.projectPage;
+const l = Astro.locals;
+const isEditing = editing(l);
+const related = orderedProjects(docs)
+  .filter((x) => x.slug !== slug && docs.portfolio.projects.includes(x.slug))
+  .slice(0, 3);
+const coverUrl = src(l, p.cover);
+const galleryJson = JSON.stringify(p.gallery.map((g: any) => ({ ...g, src: src(l, g) })));
+const showNeighborhood = isEditing || p.neighborhood?.text;
+---
+
+<Layout
+  title={`${p.title} | Brydon Homes`}
+  description={p.summary}
+  wfPage="6952fc0c972c39c262acbf34"
+  bodyClass="is-bg-white"
+  docs={docs}
+>
+  <Navbar current="portfolio" />
+
+  <header class="wrapper project-hero" style={coverUrl ? `background-image: url("${coverUrl}")` : undefined} {...image(l, `${d}:cover`, 'bg')}>
+    <div class="section-main">
+      <nav class="project-crumbs" aria-label="Breadcrumb">
+        <a href="/" {...text(l, 'portfolio:projectPage.breadcrumbHome')}>{ui.breadcrumbHome}</a>
+        <span aria-hidden="true">/</span>
+        <a href="/portfolio" {...text(l, 'portfolio:projectPage.breadcrumbPortfolio')}>{ui.breadcrumbPortfolio}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{p.title}</span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="wrapper project-head is-bg-black">
+    <div class="section-main project-head-grid">
+      <div>
+        <div class="category-block is-light"><div {...text(l, `${d}:category`)}>{p.category}</div></div>
+        <div class="spacer-16"></div>
+        <h1 class="is-white project-title" {...text(l, `${d}:title`)}>{p.title}</h1>
+        <div class="spacer-8"></div>
+        <div class="project-location" {...text(l, `${d}:location`)}>{p.location}</div>
+      </div>
+      <div>
+        <ul class="project-stats" {...list(l, `${d}:stats`, 'key figure')}>
+          {p.stats.map((s: any, i: number) => (
+            <li {...item(l, i)}>
+              <span class="project-stat-value" {...text(l, `${d}:stats.${i}.value`)}>{s.value}</span>
+              <span class="project-stat-label" {...text(l, `${d}:stats.${i}.label`)}>{s.label}</span>
+            </li>
+          ))}
+        </ul>
+        <EditAdd path={`${d}:stats`} label="key figure" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrapper">
+    <div class="section-main project-body">
+      <div>
+        <h2 class="project-h" {...text(l, 'portfolio:projectPage.aboutTitle')}>{ui.aboutTitle}</h2>
+        <div class="spacer-24"></div>
+        <div class="project-description" data-clamp={isEditing ? undefined : ''}>
+          <div class="text-gray lh-160 rich-text" {...rich(l, `${d}:description`)} set:html={sanitizeRich(p.description)} />
+        </div>
+        {!isEditing && (
+          <button type="button" class="project-readmore" hidden data-more={ui.readMore} data-less={ui.readLess}>{ui.readMore}</button>
+        )}
+        {isEditing && (
+          <div class="ed-note">
+            Short summary for the portfolio page:
+            <p class="text-gray lh-160" {...text(l, `${d}:summary`)}>{p.summary}</p>
+          </div>
+        )}
+      </div>
+      <aside class="project-card">
+        <h2 class="project-h small" {...text(l, 'portfolio:projectPage.overviewTitle')}>{ui.overviewTitle}</h2>
+        <dl class="project-overview" {...list(l, `${d}:overview`, 'detail')}>
+          {p.overview.map((o: any, i: number) => (
+            <div {...item(l, i)}>
+              <dt {...text(l, `${d}:overview.${i}.label`)}>{o.label}</dt>
+              <dd {...text(l, `${d}:overview.${i}.value`)}>{o.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <EditAdd path={`${d}:overview`} label="detail" />
+        {(isEditing || p.features.length > 0) && (
+          <>
+            <div class="spacer-32"></div>
+            <h2 class="project-h small" {...text(l, 'portfolio:projectPage.featuresTitle')}>{ui.featuresTitle}</h2>
+            <ul class="project-features" {...list(l, `${d}:features`, 'feature')}>
+              {p.features.map((f: string, i: number) => (
+                <li {...item(l, i)}><span {...text(l, `${d}:features.${i}`)}>{f}</span></li>
+              ))}
+            </ul>
+            <EditAdd path={`${d}:features`} label="feature" />
+          </>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrapper">
+    <div class="section-main">
+      <h2 class="project-h" {...text(l, 'portfolio:projectPage.galleryTitle')}>{ui.galleryTitle}</h2>
+      <div class="spacer-24"></div>
+      <script type="application/json" id="project-gallery" set:html={galleryJson.replace(/</g, '\\u003c')} />
+      <div class="project-gallery" {...list(l, `${d}:gallery`, 'photo')}>
+        {p.gallery.map((g: any, i: number) => (
+          <button
+            type="button"
+            class="project-photo gallery-trigger"
+            data-gallery-src="#project-gallery"
+            data-start={i}
+            data-title={p.title}
+            aria-label={`Open photo ${i + 1} of ${p.gallery.length}`}
+            {...item(l, i)}
+          >
+            <img {...imgAttrs(l, g, `${d}:gallery.${i}`)} srcset={undefined} loading="lazy" />
+          </button>
+        ))}
+      </div>
+      <EditAdd path={`${d}:gallery`} label="photos" images />
+    </div>
+  </section>
+
+  {showNeighborhood && (
+    <section class="wrapper">
+      <div class="section-main">
+        <div class="project-neighborhood">
+          <div class="all-caps text-16px" {...text(l, 'portfolio:projectPage.neighborhoodLabel')}>{ui.neighborhoodLabel}</div>
+          <div class="spacer-16"></div>
+          <h2 class="project-h" {...text(l, `${d}:neighborhood.title`)} data-placeholder="Neighborhood name">{p.neighborhood.title}</h2>
+          <div class="spacer-16"></div>
+          <p class="text-gray lh-160" {...text(l, `${d}:neighborhood.text`)} data-placeholder="A few sentences about the area (leave empty to hide this section)">{p.neighborhood.text}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="spacer-80"></div>
+  <div class="wrapper">
+    <div class="section-main">
+      <div class="c2a-block">
+        <div class="max-627">
+          <h2 class="text-aligncenter" {...text(l, `${d}:cta.title`)}>{p.cta.title}</h2>
+          <div class="ver-line"></div>
+          <div class="flex-ver">
+            <p class="text-gray lh-160 max-449 text-aligncenter" {...text(l, `${d}:cta.text`)}>{p.cta.text}</p>
+            <div class="spacer-16"></div>
+            <a href="/index.html#contact" class="btn is-secondary w-button" {...text(l, `${d}:cta.button`)}>{p.cta.button}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="wrapper">
+      <div class="section-main">
+        <div class="spacer-80"></div>
+        <div class="project-related-head">
+          <h2 class="project-h" {...text(l, 'portfolio:projectPage.relatedTitle')}>{ui.relatedTitle}</h2>
+          <a href="/portfolio" class="btn w-button project-back" {...text(l, 'portfolio:projectPage.backButton')}>{ui.backButton}</a>
+        </div>
+        <div class="spacer-32"></div>
+        <div class="project-related">
+          {related.map(({ slug: s, doc }) => (
+            <a href={`/projects/${s}`} class="project-related-card">
+              <div class="project-related-img"><img src={src(l, doc.cover)} alt="" loading="lazy" /></div>
+              <div class="spacer-16"></div>
+              <div class="category-block small"><div>{doc.category}</div></div>
+              <div class="spacer-8"></div>
+              <h3 class="project-related-title">{doc.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="spacer-80"></div>
+  <Footer data={docs.site.footer} current="portfolio" />
+  <Lightbox />
+</Layout>
+
+<script>
+  // "Read more" for long descriptions
+  const box = document.querySelector<HTMLElement>('.project-description[data-clamp]');
+  const btn = document.querySelector<HTMLButtonElement>('.project-readmore');
+  if (box && btn && box.scrollHeight > box.clientHeight + 8) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const open = box.toggleAttribute('data-open');
+      btn.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+    });
+  } else if (box) {
+    box.removeAttribute('data-clamp');
+  }
+</script>

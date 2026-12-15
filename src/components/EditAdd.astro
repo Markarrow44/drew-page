@@ -1,0 +1,16 @@
+---
+// "+ Add" button shown under a list in the editor only.
+import { editing } from '../lib/edit';
+interface Props {
+  path: string;
+  label: string;
+  /** opens a file picker and adds one item per chosen photo */
+  images?: boolean;
+}
+const { path, label, images = false } = Astro.props;
+---
+{editing(Astro.locals) && (
+  <button type="button" class="ed-add" data-edit-add={path} data-edit-add-images={images ? '' : undefined}>
+    + Add {label}
+  </button>
+)}

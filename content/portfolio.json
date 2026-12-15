@@ -1,0 +1,42 @@
+{
+  "seo": {
+    "title": "Portfolio | Brydon Homes – Custom Homes & Renovations, Charlotte NC",
+    "description": "Highlights from our latest projects: custom new builds, whole-home renovations, and additions throughout Charlotte, NC."
+  },
+  "hero": {
+    "title": "An Elevated touch For your home",
+    "subtitle": "Crafting thoughtfully designed homes and renovations throughout Charlotte, NC.",
+    "image": {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187bd361d122b0ab4d9fa_cas251024_181%203.webp",
+      "alt": ""
+    },
+    "primaryButton": "Contact Us",
+    "secondaryButton": "OUR SERVICES"
+  },
+  "title": "Highlights from our latest projects",
+  "galleryLabel": "Click for gallery",
+  "detailsButton": "View project",
+  "projects": [
+    "seward-place",
+    "morrocroft-estates",
+    "golf-simulator-room"
+  ],
+  "cta": {
+    "title": "ARE YOU INTERESTED IN REDOING YOUR HOME?",
+    "text": "Everything you need to know about our custom residential and renovation remodeling services.",
+    "button": "contact us"
+  },
+  "projectPage": {
+    "breadcrumbHome": "Home",
+    "breadcrumbPortfolio": "Portfolio",
+    "aboutTitle": "About the project",
+    "readMore": "Read more",
+    "readLess": "Read less",
+    "overviewTitle": "Project overview",
+    "featuresTitle": "Project features",
+    "galleryTitle": "Gallery",
+    "neighborhoodLabel": "The neighborhood",
+    "relatedTitle": "Continue exploring",
+    "backButton": "Back to portfolio"
+  }
+}

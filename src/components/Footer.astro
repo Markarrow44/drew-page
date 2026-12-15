@@ -1,11 +1,21 @@
 ---
+import { text, href, list, item } from '../lib/edit';
+import EditAdd from './EditAdd.astro';
 interface Props {
+  data: any;
   /** Marks the matching link as the current page */
   current?: 'portfolio';
 }
-const { current } = Astro.props;
+const { data, current } = Astro.props;
+const l = Astro.locals;
+const p = 'site:footer';
+// On the home page section links stay in-page; elsewhere they point back to the home page.
+const home = Astro.url.pathname === '/' ? '' : '/index.html';
+// Only allow normal web, email and phone links
+const safe = (u: string) => (/^(https?:|mailto:|tel:|\/)/i.test(u ?? '') ? u : '#');
+const tel = 'tel:' + String(data.phone).replace(/[^\d+]/g, '');
 ---
-<div class="huge-text">BRYDON HOMES</div>
+<div class="huge-text" data-text={data.wordmark} aria-hidden="true"></div>
 <div class="spacer-40"></div>
 <div class="wrapper">
   <div class="section-main">
@@ -14,34 +24,46 @@ const { current } = Astro.props;
         <div>
           <div class="footer-logo"><img src="/images/Brydon-Homes_ICON_COLOR-2.webp" loading="lazy" width="95" alt="">
             <div>
-              <a href="mailto:info@brydonhomes.com" class="footer-link">info@brydonhomes.com</a>
+              <a href={`mailto:${data.email}`} class="footer-link" {...text(l, `${p}.email`)}>{data.email}</a>
               <div class="spacer-8"></div>
-              <a href="#" class="footer-link">(704) 907-6428</a>
+              <a href={tel} class="footer-link" {...text(l, `${p}.phone`)}>{data.phone}</a>
               <div class="spacer-8"></div>
-              <div class="footer-link">NC General Contractor License #85529</div>
+              <div class="footer-link" {...text(l, `${p}.license`)}>{data.license}</div>
             </div>
           </div>
         </div>
       </div>
       <div id="w-node-_6eb23eb0-8e76-cabd-3746-ba70c49ebf0a-62acbf34" class="footer-logo">
         <div>
-          <a href="/#home" class="footer-link">home</a>
+          <a href={`${home}#home`} class="footer-link">home</a>
           <div class="spacer-8"></div>
-          <a href="/#about-us" class="footer-link">about</a>
+          <a href={`${home}#about-us`} class="footer-link">about</a>
           <div class="spacer-8"></div>
-          <a href="/#services" class="footer-link">services</a>
+          <a href={`${home}#services`} class="footer-link">services</a>
           <div class="spacer-8"></div>
           <a href="/portfolio" class={`footer-link${current === 'portfolio' ? ' w--current' : ''}`}>portfolio</a>
           <div class="spacer-8"></div>
-          <a href="/#contact" class="footer-link">contact</a>
+          <a href={`${home}#contact`} class="footer-link">contact</a>
         </div>
         <div>
-          <a href="mailto:info@brydonhomes.com" class="footer-link">instagram</a>
-          <div class="spacer-8"></div>
-          <a href="tel:(704)907-6428" class="footer-link">Facebook</a>
+          <div {...list(l, `${p}.social`, 'social link')}>
+            {data.social.map((s: any, i: number) => (
+              <div {...item(l, i)}>
+                <a href={safe(s.url)} target="_blank" rel="noopener" class="footer-link" {...text(l, `${p}.social.${i}.label`)} {...href(l, `${p}.social.${i}.url`)}>{s.label}</a>
+                <div class="spacer-8"></div>
+              </div>
+            ))}
+          </div>
+          <EditAdd path={`${p}.social`} label="social link" />
         </div>
       </div>
     </div>
     <div class="spacer-40"></div>
   </div>
+  {data.credit && (
+    <div class="section-main div-centered">
+      <a href={safe(data.creditUrl)} target="_blank" rel="noopener" class="is-black footer-credit" {...text(l, `${p}.credit`)} {...href(l, `${p}.creditUrl`)}>{data.credit}</a>
+      <div class="spacer-16"></div>
+    </div>
+  )}
 </div>

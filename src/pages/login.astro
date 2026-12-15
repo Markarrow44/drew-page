@@ -1,0 +1,55 @@
+---
+export const prerender = false;
+import Layout from '../layouts/Layout.astro';
+import { checkPassword, isLoggedIn, passwordConfigured, safeNext, startSession } from '../lib/auth';
+
+const next = safeNext(Astro.url.searchParams.get('next'));
+let error = '';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const target = safeNext(String(form.get('next') ?? ''), '/');
+  if (checkPassword(String(form.get('password') ?? ''))) {
+    startSession(Astro.cookies);
+    return Astro.redirect(target, 303);
+  }
+  // slow down guessing
+  await new Promise((r) => setTimeout(r, 1200));
+  error = passwordConfigured() ? 'That password is not correct.' : 'No password is set up yet (SITE_PASSWORD).';
+  Astro.response.status = 401;
+} else if (isLoggedIn(Astro.cookies)) {
+  return Astro.redirect(next);
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+const isEditor = next.startsWith('/editor');
+---
+
+<Layout title="Log in | Brydon Homes" wfPage="6952fc0c972c39c262acbf34" bodyClass="login-body">
+  <main class="login">
+    <a href="/" class="login-logo"><img src="/images/Brydon-Homes_HORIZ-ALT-STACKED_WHITE.webp" width="180" alt="Brydon Homes" /></a>
+    <form method="post" class="login-card">
+      <h1 class="login-title">{isEditor ? 'Site editor' : 'Private projects'}</h1>
+      <p class="login-text">
+        {isEditor ? 'Enter the password to edit the website.' : 'This page is password protected. Enter the password to continue.'}
+      </p>
+      <input type="hidden" name="next" value={next} />
+      <label for="password" class="login-label">Password</label>
+      <input id="password" name="password" type="password" class="login-input" autocomplete="current-password" required autofocus />
+      {error && <p class="login-error" role="alert">{error}</p>}
+      <button type="submit" class="btn is-secondary w-button login-btn">Continue</button>
+    </form>
+  </main>
+</Layout>
+
+<style is:global>
+  .login-body { background: var(--black); }
+  .login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; padding: 2rem 1.5rem; }
+  .login-card { width: 100%; max-width: 420px; background: var(--white); padding: 2.5rem; display: flex; flex-direction: column; }
+  .login-title { font-size: 34px; letter-spacing: -1px; }
+  .login-text { color: #6b6b6b; margin: 0.75rem 0 1.75rem; line-height: 1.6; }
+  .login-label { text-transform: uppercase; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+  .login-input { border: 1px solid #c9c9cc; padding: 0.9rem 1rem; font: inherit; font-size: 16px; border-radius: 0; }
+  .login-input:focus { outline: 2px solid var(--black); outline-offset: 1px; }
+  .login-error { color: #b3261e; margin: 0.75rem 0 0; font-weight: 600; }
+  .login-btn { margin-top: 1.5rem; border: 0; cursor: pointer; }
+</style>

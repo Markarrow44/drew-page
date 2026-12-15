@@ -1,17 +1,21 @@
 ---
+import { text, rich, imgAttrs } from '../lib/edit';
+import { sanitizeRich } from '../lib/sanitize';
+const { data } = Astro.props as { data: any };
+const l = Astro.locals;
+const p = 'home:about';
 ---
 <div id="about-us" class="wrapper n is-bg-white">
   <div class="section-main">
     <div class="_2x1grid">
       <div id="w-node-_3e420f3d-0f30-c029-ea09-453616597977-62acbf34" class="text-holder _1">
-        <h3>The Story Behind Brydon Homes, LLC</h3>
+        <h3 {...text(l, `${p}.title`)}>{data.title}</h3>
         <div class="spacer-32"></div>
-        <p class="lh-160">I’m Drew Brydon, founder and licensed general contractor of Brydon Homes, dedicated to bringing your dream home to life. As a native Charlottean, I’m grateful for the opportunity to help shape the city I love through thoughtful, timeless residential design.</p>
-        <div class="spacer-16"></div>
-        <p class="lh-160">My journey into homebuilding began over a decade ago with a passion for outdoor living spaces. After college, I spent a few years in the corporate world but quickly realized that building—not boardrooms—is what truly motivates me. I shifted gears in my early twenties, starting with decks and patios, and soon connected with a local custom builder who introduced me to the world of luxury homes. That experience set the foundation for the craftsmanship, standards, and attention to detail that define Brydon Homes today.</p>
+        <div class="lh-160 rich-text" {...rich(l, `${p}.body`)} set:html={sanitizeRich(data.body)} />
         <div class="spacer-32"></div>
-        <a href="#contact" class="btn is-secondary w-button">Contact us</a>
-      </div><img src="/images/Frame-1171276101-1.webp" loading="lazy" alt="Brydon Homes Charlotte NC">
+        <a href="#contact" class="btn is-secondary w-button" {...text(l, `${p}.button`)}>{data.button}</a>
+      </div>
+      <img {...imgAttrs(l, data.image, `${p}.image`)} loading="lazy" />
     </div>
   </div>
 </div>

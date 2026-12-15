@@ -1,0 +1,72 @@
+---
+// Toolbar and controls added to a page when it is opened in the /editor.
+// Inlined so the editor styles only ship inside the editor, never on public pages
+import editorCss from '../../styles/editor.css?inline';
+const { docs } = Astro.props as { docs: Record<string, any> };
+const e = Astro.locals.edit!;
+const state = {
+  page: e.page,
+  docs,
+  shas: e.shas,
+  pending: e.pending,
+  deletes: e.deletes,
+  projects: e.projects,
+  remote: e.remote,
+  posted: Astro.request.method === 'POST',
+};
+const live = e.page === 'home' ? '/' : '/' + e.page;
+const isProject = e.page.startsWith('projects/');
+---
+<style set:html={editorCss}></style>
+<div class="ed-bar" role="toolbar" aria-label="Site editor">
+  <div class="ed-group">
+    <span class="ed-brand">Editor</span>
+    <label class="ed-sr" for="ed-page">Page</label>
+    <select id="ed-page" class="ed-select">
+      <option value="home" selected={e.page === 'home'}>Home</option>
+      <option value="portfolio" selected={e.page === 'portfolio'}>Portfolio</option>
+      {e.page === 'home'
+        ? <option value="portfolio">Projects: open the Portfolio page first</option>
+        : e.projects.map((p) => (
+            <option value={`projects/${p.slug}`} selected={e.page === `projects/${p.slug}`}>Project: {p.title || p.slug}</option>
+          ))}
+    </select>
+    {e.page !== 'home' && <button type="button" class="ed-btn" data-ed-action="new-project">+ New project</button>}
+    {isProject && <button type="button" class="ed-btn danger" data-ed-action="delete-project">Delete project</button>}
+  </div>
+  <div class="ed-status" aria-live="polite"></div>
+  <div class="ed-group">
+    <a class="ed-btn ghost" href={live} target="_blank" rel="noopener">View live ↗</a>
+    <button type="button" class="ed-btn" data-ed-action="discard" disabled>Discard</button>
+    <button type="button" class="ed-btn primary" data-ed-action="save" disabled>Save</button>
+    <a class="ed-btn ghost" href="/logout">Log out</a>
+  </div>
+</div>
+<div class="ed-banner" hidden></div>
+
+<div class="ed-float ed-item-bar" hidden>
+  <button type="button" data-ed-item="up" title="Move up / left">↑</button>
+  <button type="button" data-ed-item="down" title="Move down / right">↓</button>
+  <button type="button" data-ed-item="duplicate" title="Duplicate">⧉</button>
+  <button type="button" data-ed-item="remove" title="Remove" class="danger">✕</button>
+</div>
+<div class="ed-float ed-img-bar" hidden>
+  <button type="button" data-ed-img="replace">Replace photo</button>
+  <button type="button" data-ed-img="alt">Alt text</button>
+</div>
+<div class="ed-float ed-link-bar" hidden>
+  <button type="button" data-ed-link="edit">Edit link</button>
+</div>
+<div class="ed-float ed-rich-bar" hidden>
+  <button type="button" data-ed-rich="bold" title="Bold"><b>B</b></button>
+  <button type="button" data-ed-rich="italic" title="Italic"><i>I</i></button>
+  <button type="button" data-ed-rich="link" title="Add link">Link</button>
+  <button type="button" data-ed-rich="unlink" title="Remove link">Unlink</button>
+</div>
+<input type="file" class="ed-file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic" hidden />
+<form class="ed-render" method="post" hidden><input type="hidden" name="draft" /></form>
+
+<script type="application/json" id="editor-state" set:html={JSON.stringify(state).replace(/</g, '\\u003c')} />
+<script>
+  import '../../scripts/editor.ts';
+</script>

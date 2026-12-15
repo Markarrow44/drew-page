@@ -1,0 +1,97 @@
+{
+  "title": "Morrocroft Estates",
+  "category": "Whole-Home Renovation",
+  "location": "SouthPark, Charlotte NC",
+  "summary": "A full SouthPark renovation featuring a redesigned kitchen, custom bar, walk-in pantry, and a reimagined front entry with bespoke foyer openings. The rear covered porch was also transformed with new flooring and added skylights for enhanced natural light.",
+  "cover": {
+    "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7.webp",
+    "srcset": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7-p-500.webp 500w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7-p-800.webp 800w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7-p-1080.webp 1080w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7-p-1600.webp 1600w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7-p-2000.webp 2000w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7-p-2600.webp 2600w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7-p-3200.webp 3200w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695b1e22a61b2edf1deebb1a_Project-2-DB-7.webp 3840w",
+    "sizes": "(max-width: 3840px) 100vw, 3840px",
+    "alt": "Morrocroft Estates, whole-home renovation by Brydon Homes"
+  },
+  "description": "<p>A full SouthPark renovation featuring a redesigned kitchen, custom bar, walk-in pantry, and a reimagined front entry with bespoke foyer openings. The rear covered porch was also transformed with new flooring and added skylights for enhanced natural light.</p>",
+  "stats": [],
+  "overview": [
+    {
+      "label": "Project type",
+      "value": "Whole-home renovation"
+    },
+    {
+      "label": "Neighborhood",
+      "value": "SouthPark"
+    }
+  ],
+  "features": [
+    "Redesigned kitchen",
+    "Custom bar",
+    "Walk-in pantry",
+    "Bespoke foyer openings",
+    "Covered rear porch",
+    "Added skylights"
+  ],
+  "gallery": [
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187df93fa81fb63a1c6db_20250320_213731000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 1",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187e1f4e66ba99f1c67d3_20250502_140722000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 2",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187e12a43ac9f1c1c2e8a_20250502_133504000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 3",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187e1554880d4de84e364_20250502_134308000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 4",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187df9e686637bfd01667_20250320_213829000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 5",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187df1dc2a92fe98514e0_20250502_133454000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 6",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187dfc42da7881870c1eb_20250502_133238000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 7",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187dff2270285e67102e9_20250502_132949000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 8",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187dfa1e2b22ac78be929_20250320_213846000_iOS.webp",
+      "alt": "Morrocroft Estates – photo 9",
+      "width": 1536,
+      "height": 2048
+    }
+  ],
+  "neighborhood": {
+    "title": "",
+    "text": ""
+  },
+  "cta": {
+    "title": "Interested in a similar project?",
+    "text": "Tell us about your plans and we’ll set up an initial consultation.",
+    "button": "Contact us"
+  }
+}

@@ -6,13 +6,17 @@ import SplitType from 'split-type';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// In the editor sliders stay still (no looping copies, no autoplay) so they can be edited
+const editing = document.documentElement.hasAttribute('data-editing');
+
 // ---- Sliders -------------------------------------------------------------
 new Swiper('.new', {
   modules: [Autoplay],
   slidesPerView: 1,
-  loop: true,
+  loop: !editing,
+  allowTouchMove: !editing,
   spaceBetween: 40,
-  autoplay: { delay: 4500, disableOnInteraction: false },
+  autoplay: editing ? false : { delay: 4500, disableOnInteraction: false },
   breakpoints: {
     0: { slidesPerView: 1 },
     768: { slidesPerView: 1 },
@@ -23,10 +27,11 @@ new Swiper('.new', {
 new Swiper('.sideswiper', {
   modules: [Autoplay, Pagination],
   slidesPerView: 1,
-  loop: true,
-  autoplay: { delay: 4500, disableOnInteraction: false },
+  loop: !editing,
+  allowTouchMove: !editing,
+  autoplay: editing ? false : { delay: 4500, disableOnInteraction: false },
   spaceBetween: 0,
-  pagination: { el: '.swiper-pagination' },
+  pagination: { el: '.swiper-pagination', clickable: true },
 });
 
 // ---- Scroll-scrubbed word reveal -----------------------------------------

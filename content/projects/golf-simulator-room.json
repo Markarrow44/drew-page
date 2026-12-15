@@ -1,0 +1,64 @@
+{
+  "title": "Golf Simulator Room",
+  "category": "Addition",
+  "location": "Foxcroft, Charlotte NC",
+  "summary": "A custom Foxcroft addition designed as a dedicated golf simulator room highlighted by a waterfall wood ceiling and integrated wall feature.",
+  "cover": {
+    "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image.webp",
+    "srcset": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image-p-500.webp 500w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image-p-800.webp 800w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image-p-1080.webp 1080w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image-p-1600.webp 1600w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image-p-2000.webp 2000w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image-p-2600.webp 2600w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image-p-3200.webp 3200w, https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/695ff93faff9ff881722da73_Project-3-DB-image.webp 3840w",
+    "sizes": "(max-width: 3840px) 100vw, 3840px",
+    "alt": "Golf Simulator Room, addition by Brydon Homes"
+  },
+  "description": "<p>A custom Foxcroft addition designed as a dedicated golf simulator room highlighted by a waterfall wood ceiling and integrated wall feature.</p>",
+  "stats": [],
+  "overview": [
+    {
+      "label": "Project type",
+      "value": "Addition"
+    },
+    {
+      "label": "Neighborhood",
+      "value": "Foxcroft"
+    }
+  ],
+  "features": [
+    "Dedicated golf simulator room",
+    "Waterfall wood ceiling",
+    "Integrated wall feature"
+  ],
+  "gallery": [
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187f331f6762b3e2d4a23_IMG_7160.webp",
+      "alt": "Golf Simulator Room – photo 1",
+      "width": 4032,
+      "height": 3024
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187f34054486a3334ff64_20251121_201335275_iOS.webp",
+      "alt": "Golf Simulator Room – photo 2",
+      "width": 4032,
+      "height": 3024
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187f3f4e66ba99f1c6e0b_IMG_7162.webp",
+      "alt": "Golf Simulator Room – photo 3",
+      "width": 3024,
+      "height": 4032
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187f26863dc2cefebdced_787E7A77-EEB6-47A2-A029-CCA0F14395A3.webp",
+      "alt": "Golf Simulator Room – photo 4",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "neighborhood": {
+    "title": "",
+    "text": ""
+  },
+  "cta": {
+    "title": "Interested in a similar project?",
+    "text": "Tell us about your plans and we’ll set up an initial consultation.",
+    "button": "Contact us"
+  }
+}

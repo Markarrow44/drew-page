@@ -1,34 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import Beliefs from '../components/Beliefs.astro';
-import Intro from '../components/Intro.astro';
-import About from '../components/About.astro';
-import Services from '../components/Services.astro';
-import Portfolio from '../components/Portfolio.astro';
-import Contact from '../components/Contact.astro';
-import Faq from '../components/Faq.astro';
-import Footer from '../components/Footer.astro';
-
-const title = 'Brydon Homes | Custom Home Builds & Remodels, Charlotte NC';
-const description =
-  'Discover custom home builds, kitchen & bath remodels, additions, and outdoor living spaces with dedicated project management in the greater Charlotte region.';
+import HomeView from '../views/HomeView.astro';
+import { docsForPage, getDoc, projectSlugs } from '../lib/content';
+const docs = docsForPage('home', getDoc, projectSlugs());
 ---
-
-<Layout title={title} description={description} wfPage="6952fc0c972c39c262acbf34">
-  <Navbar />
-  <Hero />
-  <Beliefs />
-  <Intro />
-  <About />
-  <Services />
-  <Portfolio />
-  <Contact />
-  <Faq />
-  <Footer />
-</Layout>
-
-<script>
-  import '../scripts/home.ts';
-</script>
+<HomeView docs={docs} />
