@@ -71,3 +71,20 @@ html.w-editor [text-split] {
 .faq-q[aria-expanded='true'] .faq-icon { transform: rotate(45deg); }
 .footer-credit { text-transform: uppercase; font-size: 13px; letter-spacing: 0.04em; }
 .faq-heading { margin: 0; }
+
+/* Contact: form and photo split 50/50 (the photo's own size used to squeeze the form column) */
+@media screen and (min-width: 992px) {
+  #contact .left-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #contact .text-holder._2 { justify-self: stretch; }
+}
+
+/* Services: photo fills the full width on tablet and phone */
+@media screen and (max-width: 991px) {
+  #services .service-h img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+}
+
+/* Footer: everything centered on tablet and phone */
+@media screen and (max-width: 991px) {
+  .site-footer ._2x1grid > * { justify-self: center !important; }
+  .site-footer .footer-logo { flex-direction: column; align-items: center; text-align: center; }
+}
