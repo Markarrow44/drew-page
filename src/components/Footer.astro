@@ -1,4 +1,9 @@
 ---
+interface Props {
+  /** Marks the matching link as the current page */
+  current?: 'portfolio';
+}
+const { current } = Astro.props;
 ---
 <div class="huge-text">BRYDON HOMES</div>
 <div class="spacer-40"></div>
@@ -20,15 +25,15 @@
       </div>
       <div id="w-node-_6eb23eb0-8e76-cabd-3746-ba70c49ebf0a-62acbf34" class="footer-logo">
         <div>
-          <a href="#home" class="footer-link">home</a>
+          <a href="/#home" class="footer-link">home</a>
           <div class="spacer-8"></div>
-          <a href="#about-us" class="footer-link">about</a>
+          <a href="/#about-us" class="footer-link">about</a>
           <div class="spacer-8"></div>
-          <a href="#services" class="footer-link">services</a>
+          <a href="/#services" class="footer-link">services</a>
           <div class="spacer-8"></div>
-          <a href="#" class="footer-link">portfolio</a>
+          <a href="/portfolio" class={`footer-link${current === 'portfolio' ? ' w--current' : ''}`}>portfolio</a>
           <div class="spacer-8"></div>
-          <a href="#contact" class="footer-link">contact</a>
+          <a href="/#contact" class="footer-link">contact</a>
         </div>
         <div>
           <a href="mailto:info@brydonhomes.com" class="footer-link">instagram</a>

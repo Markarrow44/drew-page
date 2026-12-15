@@ -12,9 +12,11 @@ interface Props {
   /** Webflow page id – required by the Webflow interactions runtime (IX2) */
   wfPage: string;
   noindex?: boolean;
+  /** Optional class for <body>, e.g. is-bg-white */
+  bodyClass?: string;
 }
 
-const { title, description, wfPage, noindex = false } = Astro.props;
+const { title, description, wfPage, noindex = false, bodyClass } = Astro.props;
 const WF_SITE = '6952fc0c972c39c262acbf37';
 ---
 
@@ -54,7 +56,7 @@ const WF_SITE = '6952fc0c972c39c262acbf37';
     <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.png" />
     <link rel="apple-touch-icon" href="/images/webclip.png" />
   </head>
-  <body>
+  <body class={bodyClass}>
     <slot />
 
     <!-- Webflow runtime: powers the navbar / FAQ interactions and form states -->

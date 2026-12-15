@@ -1,0 +1,164 @@
+/* Portfolio page – styles taken from the live brydonhomes.com Webflow stylesheet */
+
+.wrapper.hero.portfolio {
+  opacity: 1;
+  mix-blend-mode: normal;
+  background-image: linear-gradient(88deg, #000000b3, #0003),
+    url('https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187bd361d122b0ab4d9fa_cas251024_181%203.webp');
+  background-position: 0 0, 50%;
+  background-size: auto, cover;
+}
+
+.img-full { width: 100%; height: 100%; }
+.img-full._1 { object-fit: cover; }
+.text-gray.lh-160.max-449 { max-width: 449px; }
+
+._2x1-spec {
+  grid-column-gap: 3rem;
+  grid-row-gap: 3rem;
+  grid-template-rows: auto;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-auto-columns: 1fr;
+  height: 386px;
+  min-height: 386px;
+  display: grid;
+}
+.h-386 { height: 100%; max-height: 386px; position: relative; }
+
+.category-block {
+  background-color: var(--black);
+  color: var(--white);
+  text-transform: uppercase;
+  padding: 0.5rem 1.5rem;
+  font-size: 16px;
+  display: inline-block;
+}
+
+.c2a-block {
+  background-color: var(--off-white);
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 440px;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  display: flex;
+}
+.max-627 {
+  grid-column-gap: 1.5rem;
+  grid-row-gap: 1.5rem;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 627px;
+  height: 100%;
+  display: flex;
+}
+.ver-line { background-color: var(--black); width: 1px; height: 118px; }
+.flex-ver { flex-flow: column; align-items: center; display: flex; }
+
+.click-gallery {
+  grid-column-gap: 4px;
+  grid-row-gap: 4px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  background-color: #ffffff1a;
+  border-radius: 999px;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-right: 1rem;
+  padding: 0.25rem 0.5rem;
+  display: flex;
+  position: absolute;
+  inset: auto 0% 0% auto;
+}
+
+@media screen and (max-width: 991px) {
+  ._2x1-spec { grid-template-columns: 1.2fr; height: auto; min-height: auto; }
+}
+@media screen and (max-width: 767px) {
+  ._2x1-spec { grid-column-gap: 0rem; grid-row-gap: 0rem; }
+}
+@media screen and (max-width: 479px) {
+  .spacer-80.mobile-24 { height: 56px; }
+  .h-386 { aspect-ratio: 16 / 9; max-height: none; overflow: hidden; }
+  .c2a-block { padding: 2rem; }
+}
+
+/* Gallery trigger: the cover image is a button that opens the lightbox */
+.gallery-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  font: inherit;
+  text-align: inherit;
+}
+.gallery-trigger:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+
+/* Lightbox (replaces Webflow's lightbox widget) */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.92);
+  color: #fff;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
+.lightbox-stage {
+  grid-column: 2;
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 0 1rem;
+}
+.lightbox-img { max-width: 100%; max-height: calc(100vh - 11rem); object-fit: contain; }
+.lightbox-count { font-size: 14px; letter-spacing: 0.08em; opacity: 0.7; }
+.lightbox button {
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.lightbox button:hover, .lightbox button:focus-visible { opacity: 1; }
+.lightbox .lightbox-close { position: absolute; top: 0.75rem; right: 1.25rem; font-size: 40px; line-height: 1; z-index: 1; }
+.lightbox .lightbox-nav { font-size: 56px; line-height: 1; height: 100%; }
+.lightbox-prev { grid-column: 1; }
+.lightbox-next { grid-column: 3; }
+.lightbox-thumbs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 1rem 1rem;
+  justify-content: safe center;
+}
+.lightbox .lightbox-thumbs button { flex: none; padding: 0; opacity: 0.45; }
+.lightbox .lightbox-thumbs button[aria-current='true'] { opacity: 1; outline: 2px solid #fff; outline-offset: -2px; }
+.lightbox-thumbs img { display: block; height: 56px; width: auto; }
+
+@media screen and (max-width: 479px) {
+  .lightbox[open] { grid-template-columns: 40px 1fr 40px; }
+  .lightbox .lightbox-nav { font-size: 40px; }
+}
