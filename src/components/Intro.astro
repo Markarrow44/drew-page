@@ -13,7 +13,7 @@ const p = 'home:intro';
         <div class="swiper-wrapper" {...list(l, `${p}.slides`, 'photo')}>
           {data.slides.map((s: any, i: number) => (
             <div class="swiper-slide" {...item(l, i)}>
-              <img {...imgAttrs(l, s, `${p}.slides.${i}`)} loading="lazy" class="full-width cover" />
+              <img {...imgAttrs(l, s, `${p}.slides.${i}`, '(max-width: 991px) 100vw, 50vw')} loading="lazy" class="full-width cover" />
             </div>
           ))}
         </div>

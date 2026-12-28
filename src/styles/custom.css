@@ -1,3 +1,7 @@
+/* Mona Sans, served from this site instead of Google Fonts */
+@font-face { font-family: 'Mona Sans'; font-weight: 200 900; font-display: swap; src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Mona Sans'; font-weight: 200 900; font-display: swap; src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* Custom CSS carried over from the Webflow page <head> (index) */
 
 /* Pagination wrapper */
@@ -98,3 +102,31 @@ html.w-editor [text-split] {
 .contact-done:focus { outline: none; }
 .contact-form.is-sent form { display: none; }
 .contact-form.is-sent .contact-done, .contact-form.is-failed .contact-fail, [data-editing] .contact-done, [data-editing] .contact-fail { display: block; }
+
+/* Photos carry their real dimensions to avoid layout jumps; keep proportions when CSS changes the width */
+:where(img[width][height]) { height: auto; }
+
+/* Hero photo: smaller file on phones */
+.wrapper.hero[style*='--hero-large'] { background-image: var(--hero-shade, linear-gradient(transparent, transparent)), var(--hero-large); }
+@media screen and (max-width: 767px) {
+  .wrapper.hero[style*='--hero-small'] { background-image: var(--hero-shade, linear-gradient(transparent, transparent)), var(--hero-small); }
+}
+
+/* Navbar (behaviour in scripts/nav.ts) */
+header .wrapper.navi { border-bottom-color: transparent; transition: transform 0.3s ease, background-color 0.3s, border-color 0.3s; }
+header .navbar-1 { transition: border-color 0.3s; }
+.nav-scrolled header .wrapper.navi { background-color: rgb(0 0 0 / 18%); border-bottom-color: var(--white); }
+.nav-scrolled header .navbar-1 { border-bottom-color: transparent; }
+.nav-hidden header .wrapper.navi:not(:focus-within) { transform: translateY(-100%); }
+.menu-toggle { display: block; width: 44px; height: 44px; margin: -10px; padding: 10px; background: none; border: 0; cursor: pointer; }
+.menu-toggle span { display: block; height: 2px; margin: 5px 0; background: var(--white); transition: transform 0.3s, opacity 0.2s; }
+.menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media screen and (max-width: 991px) {
+  header .wrapper.mobile-menu { transform: translateY(-150%); visibility: hidden; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), visibility 0s 0.3s; }
+  .menu-open header .wrapper.mobile-menu { transform: none; visibility: visible; transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

@@ -17,7 +17,7 @@ const p = 'home:services';
         {data.items.map((s: any, i: number) => (
           <div class="swiper-slide" {...item(l, i)}>
             <div class="service-h">
-              <img {...imgAttrs(l, s.image, `${p}.items.${i}.image`)} loading="lazy" />
+              <img {...imgAttrs(l, s.image, `${p}.items.${i}.image`, '(max-width: 1023px) 100vw, 400px')} loading="lazy" />
               <div class="spacer-24"></div>
               <h4 {...text(l, `${p}.items.${i}.title`)}>{s.title}</h4>
               <div class="spacer-8"></div>

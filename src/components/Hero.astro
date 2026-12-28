@@ -1,5 +1,5 @@
 ---
-import { text, image, src } from '../lib/edit';
+import { text, image, src, editing, heroImage } from '../lib/edit';
 interface Props {
   data: any;
   /** content path, e.g. "home:hero" */
@@ -10,8 +10,12 @@ interface Props {
 const { data, path, variant = 'home' } = Astro.props;
 const l = Astro.locals;
 const url = src(l, data.image);
-const style =
-  variant === 'portfolio'
+const [small, large] = heroImage(l, data.image) ?? [];
+const shade = variant === 'portfolio' ? '--hero-shade: linear-gradient(88deg, #000000b3, #0003);' : '';
+// The editor swaps the background directly; visitors get a photo that fits their screen
+const style = !editing(l)
+  ? `${shade}--hero-small: url("${small}");--hero-large: url("${large}")`
+  : variant === 'portfolio'
     ? `background-image: linear-gradient(88deg, #000000b3, #0003), url("${url}")`
     : `background-image: url("${url}")`;
 ---

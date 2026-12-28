@@ -10,3 +10,7 @@ dist/
 .editor-staging/
 .vercel/
 .email-preview/
+
+# generated before each build
+public/_astro/
+src/generated/

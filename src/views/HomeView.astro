@@ -10,14 +10,17 @@ import Portfolio from '../components/Portfolio.astro';
 import Contact from '../components/Contact.astro';
 import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
+import { heroImage } from '../lib/edit';
+import { homeSchema } from '../lib/seo';
 import type { Docs } from '../lib/content';
 
 const { docs } = Astro.props as { docs: Docs };
 const home = docs.home;
 ---
 
-<Layout title={home.seo.title} description={home.seo.description} wfPage="6952fc0c972c39c262acbf34" docs={docs}>
+<Layout title={home.seo.title} description={home.seo.description} canonical="/" schema={homeSchema(docs)} hero={heroImage(Astro.locals, home.hero.image)} docs={docs}>
   <Navbar />
+  <main>
   <Hero data={home.hero} path="home:hero" />
   <Beliefs data={home.beliefs} />
   <Intro data={home.intro} />
@@ -26,6 +29,7 @@ const home = docs.home;
   <Portfolio data={home.highlights} />
   <Contact data={home.contact} site={docs.site.footer} />
   <Faq data={home.faq} />
+  </main>
   <Footer data={docs.site.footer} />
 </Layout>
 

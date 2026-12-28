@@ -12,7 +12,7 @@ const p = 'home:highlights';
     <div class="_2x1grid _2" {...list(l, `${p}.items`, 'highlight')}>
       {data.items.map((h: any, i: number) => (
         <div {...item(l, i)}>
-          <img {...imgAttrs(l, h.image, `${p}.items.${i}.image`)} loading="lazy" />
+          <img {...imgAttrs(l, h.image, `${p}.items.${i}.image`, '(max-width: 991px) 100vw, 50vw')} loading="lazy" />
           <div class="spacer-24"></div>
           <h4 {...text(l, `${p}.items.${i}.title`)}>{h.title}</h4>
           <div class="spacer-8"></div>

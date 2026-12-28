@@ -47,17 +47,47 @@ export function src(l: Locals, img?: Img): string {
   return s;
 }
 
+interface Optimized { width: number; height: number; variants: [string, number][] }
+// Written by scripts/optimize-images.mjs before each build; absent in local development
+const optimized: Record<string, Optimized> =
+  Object.values(import.meta.glob('/src/generated/images.json', { eager: true, import: 'default' }))[0] as any ?? {};
+
+/** Hero photo as [phone, larger screens] */
+export function heroImage(l: Locals, img?: Img): [string, string] | undefined {
+  const full = src(l, img);
+  if (!img || !full) return undefined;
+  if (on(l)) return [full, full];
+  const sizes: [string, number][] =
+    optimized[img.src]?.variants ??
+    (img.srcset ?? '').split(/,\s+/).filter(Boolean).map((s) => [s.split(' ')[0], parseInt(s.split(' ')[1])]);
+  const pick = (w: number) => (sizes.find(([, n]) => n >= w) ?? sizes.at(-1))?.[0] ?? full;
+  return [pick(1080), pick(1440)];
+}
+
 /** srcset only applies to the original images, not replaced ones */
 export function srcset(l: Locals, img?: Img): string | undefined {
   if (!img?.srcset) return undefined;
   return src(l, img) === img.src ? img.srcset : undefined;
 }
 
-export function imgAttrs(l: Locals, img: Img | undefined, path: string) {
+/** `sizes`: how wide the photo is shown, so the browser can pick the smallest sharp file */
+export function imgAttrs(l: Locals, img: Img | undefined, path: string, sizes?: string) {
+  const opt = img && !on(l) ? optimized[img.src] : undefined;
+  if (img && opt) {
+    return {
+      src: opt.variants.at(-1)![0],
+      srcset: opt.variants.map(([u, w]) => `${u} ${w}w`).join(', '),
+      sizes: sizes ?? img.sizes ?? '100vw',
+      width: opt.width,
+      height: opt.height,
+      alt: img.alt ?? '',
+      decoding: 'async' as const,
+    };
+  }
   return {
     src: src(l, img),
     srcset: srcset(l, img),
-    sizes: img?.srcset ? img.sizes : undefined,
+    sizes: img?.srcset ? (sizes ?? img.sizes) : undefined,
     alt: img?.alt ?? '',
     ...image(l, path),
   };

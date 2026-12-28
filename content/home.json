@@ -8,7 +8,7 @@
     "subtitle": "Building custom homes and renovations in Charlotte, NC with precision and integrity.",
     "image": {
       "src": "/images/brydon-homes-hero.webp",
-      "alt": ""
+      "alt": "White brick custom home with a covered porch"
     },
     "primaryButton": "CONTACT US",
     "secondaryButton": "OUR SERVICES"
@@ -68,7 +68,7 @@
         "text": "We partner closely with your architect and design team to bring plans to life with precision, craftsmanship, & a seamless construction process from start to finish.",
         "image": {
           "src": "/images/service-image-1.webp",
-          "alt": ""
+          "alt": "Marble walk-in shower with a frameless glass door in a custom home"
         }
       },
       {
@@ -76,7 +76,7 @@
         "text": "High-impact, detail-driven renovations that elevate the spaces you use most.",
         "image": {
           "src": "/images/Drew-5.webp",
-          "alt": "Open kitchen floor plan with interior design elemetns",
+          "alt": "Dining area with a stone table, leather chairs and floor-to-ceiling windows",
           "srcset": "/images/Drew-5-p-500.webp 500w, /images/Drew-5-p-800.webp 800w, /images/Drew-5.webp 838w",
           "sizes": "(max-width: 479px) 100vw, 419px"
         }
@@ -86,7 +86,7 @@
         "text": "Transform your existing home with comprehensive updates that enhance flow, function, and overall value.",
         "image": {
           "src": "/images/whole-home.webp",
-          "alt": "Large double door front entrance leading into a hallway",
+          "alt": "Entry hall with black steel and glass double doors",
           "srcset": "/images/whole-home-p-500.webp 500w, /images/whole-home-p-800.webp 800w, /images/whole-home.webp 838w",
           "sizes": "(max-width: 479px) 100vw, 419px"
         }
@@ -96,7 +96,7 @@
         "text": "Seamlessly integrate new square footage—primary suites, second stories, garage additions, bonus rooms, and more.",
         "image": {
           "src": "/images/additions-and-expansios.webp",
-          "alt": "A custom wooden bookshelf",
+          "alt": "Built-in walnut bookcase in a living room",
           "srcset": "/images/additions-and-expansios-p-500.webp 500w, /images/additions-and-expansios-p-800.webp 800w, /images/additions-and-expansios.webp 838w",
           "sizes": "(max-width: 479px) 100vw, 419px"
         }
@@ -106,7 +106,7 @@
         "text": "Porches, decks, patios, screened rooms, and backyard retreats that extend your home’s livable footprint.",
         "image": {
           "src": "/images/Drew-3.webp",
-          "alt": "A custom wine cellar in a beautiful renovated home",
+          "alt": "Glass-enclosed wine room beside a staircase",
           "srcset": "/images/Drew-3-p-500.webp 500w, /images/Drew-3-p-800.webp 800w, /images/Drew-3.webp 838w",
           "sizes": "(max-width: 479px) 100vw, 419px"
         }
@@ -116,7 +116,7 @@
         "text": "Accessory dwelling units, garages, workshops, and backyard studios designed with the same level of craftsmanship as our homes.",
         "image": {
           "src": "/images/Drew-6.webp",
-          "alt": "Custom library bookshelf",
+          "alt": "Built-in pantry shelving with books and cookware",
           "srcset": "/images/Drew-6-p-500.webp 500w, /images/Drew-6-p-800.webp 800w, /images/Drew-6.webp 838w",
           "sizes": "(max-width: 479px) 100vw, 419px"
         }
@@ -126,7 +126,7 @@
         "text": "Guiding you through selections, timelines, permitting, and construction to ensure a smooth, transparent experience.",
         "image": {
           "src": "/images/Drew-4.webp",
-          "alt": "New appliances, with custom shelving for a new kitchen",
+          "alt": "Gray-green cabinetry with marble countertops and brass fixtures",
           "srcset": "/images/Drew-4-p-500.webp 500w, /images/Drew-4-p-800.webp 800w, /images/Drew-4.webp 838w",
           "sizes": "(max-width: 479px) 100vw, 419px"
         }

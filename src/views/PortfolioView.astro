@@ -7,7 +7,8 @@ import EditAdd from '../components/EditAdd.astro';
 import GalleryIcon from '../components/GalleryIcon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { orderedProjects, type Docs } from '../lib/content';
-import { text, list, item, imgAttrs, src, editing } from '../lib/edit';
+import { text, list, item, imgAttrs, src, editing, heroImage } from '../lib/edit';
+import { portfolioSchema } from '../lib/seo';
 import '../styles/portfolio.css';
 
 const { docs } = Astro.props as { docs: Docs };
@@ -17,9 +18,9 @@ const l = Astro.locals;
 const shown = orderedProjects(docs).filter((p) => pf.projects.includes(p.slug));
 ---
 
-<!-- wfPage reuses the home page id so the Webflow navbar interactions keep working -->
-<Layout title={pf.seo.title} description={pf.seo.description} wfPage="6952fc0c972c39c262acbf34" bodyClass="is-bg-white" docs={docs}>
+<Layout title={pf.seo.title} description={pf.seo.description} canonical="/portfolio" schema={portfolioSchema(docs)} hero={heroImage(l, pf.hero.image)} bodyClass="is-bg-white" docs={docs}>
   <Navbar current="portfolio" />
+  <main>
   <Hero data={pf.hero} path="portfolio:hero" variant="portfolio" />
 
   <div class="wrapper">
@@ -41,7 +42,7 @@ const shown = orderedProjects(docs).filter((p) => pf.projects.includes(p.slug));
                   data-title={doc.title}
                   aria-label={`${pf.galleryLabel}: ${doc.title}, ${doc.gallery.length} photos`}
                 >
-                  <img {...imgAttrs(l, doc.cover, `${d}:cover`)} loading="lazy" class="img-full _1" />
+                  <img {...imgAttrs(l, doc.cover, `${d}:cover`, '(max-width: 991px) 100vw, 770px')} loading="lazy" class="img-full _1" />
                   <div class="click-gallery">
                     <GalleryIcon />
                     <div class="all-caps is-white is-bold" {...text(l, 'portfolio:galleryLabel')}>{pf.galleryLabel}</div>
@@ -75,13 +76,14 @@ const shown = orderedProjects(docs).filter((p) => pf.projects.includes(p.slug));
           <div class="flex-ver">
             <p class="text-gray lh-160 max-449 text-aligncenter" {...text(l, 'portfolio:cta.text')}>{pf.cta.text}</p>
             <div class="spacer-16"></div>
-            <a href="/index.html#contact" class="btn is-secondary w-button" {...text(l, 'portfolio:cta.button')}>{pf.cta.button}</a>
+            <a href="/#contact" class="btn is-secondary w-button" {...text(l, 'portfolio:cta.button')}>{pf.cta.button}</a>
           </div>
         </div>
       </div>
     </div>
   </div>
   <div class="spacer-40"></div>
+  </main>
 
   <Footer data={docs.site.footer} current="portfolio" />
   <Lightbox />

@@ -12,8 +12,10 @@
 - `src/pages/` – routes. Home and portfolio are pre-built static pages. `/projects/<name>`, `/login`,
   `/editor` and `/api/editor/*` run on the server (Vercel functions).
 - `src/scripts/home.ts` – sliders and text reveal. `src/scripts/lightbox.ts` – photo galleries.
-- `public/js/webflow.js` – Webflow runtime kept for the navbar menu (its jQuery is loaded from Webflow's CDN).
-- The whole site is `noindex` while `SITE_NOINDEX = true` in `src/layouts/Layout.astro`.
+- `src/scripts/nav.ts` – navbar and mobile menu. `public/js/webflow.js` is only used by the old draft pages.
+- `scripts/optimize-images.mjs` – runs before each build and makes smaller copies of the photos.
+- Only pages that pass `canonical` to `src/layouts/Layout.astro` can appear in Google (home and portfolio);
+  everything else is `noindex`. Sitemap: `src/pages/sitemap.xml.ts`. Business data for Google: `src/lib/seo.ts`.
 
 ## Password
 

@@ -6,6 +6,7 @@ import vercel from '@astrojs/vercel';
 // the login and the /editor run on the server (Vercel functions).
 export default defineConfig({
   adapter: vercel(),
-  // Set `site` to your production URL to enable canonical URLs / sitemaps:
-  // site: 'https://www.brydonhomes.com',
+  site: 'https://www.brydonhomes.com',
+  // The styles are small enough to send with the page, which saves a round trip before it shows
+  build: { inlineStylesheets: 'always' },
 });

@@ -15,7 +15,7 @@ const p = 'home:about';
         <div class="spacer-32"></div>
         <a href="#contact" class="btn is-secondary w-button" {...text(l, `${p}.button`)}>{data.button}</a>
       </div>
-      <img {...imgAttrs(l, data.image, `${p}.image`)} loading="lazy" />
+      <img {...imgAttrs(l, data.image, `${p}.image`, '(max-width: 991px) 100vw, 50vw')} loading="lazy" />
     </div>
   </div>
 </div>

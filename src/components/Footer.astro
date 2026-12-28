@@ -10,14 +10,14 @@ const { data, current } = Astro.props;
 const l = Astro.locals;
 const p = 'site:footer';
 // On the home page section links stay in-page; elsewhere they point back to the home page.
-const home = Astro.url.pathname === '/' ? '' : '/index.html';
+const home = Astro.url.pathname === '/' ? '' : '/';
 // Only allow normal web, email and phone links
 const safe = (u: string) => (/^(https?:|mailto:|tel:|\/)/i.test(u ?? '') ? u : '#');
 const tel = 'tel:' + String(data.phone).replace(/[^\d+]/g, '');
 ---
 <div class="huge-text" data-text={data.wordmark} aria-hidden="true"></div>
 <div class="spacer-40"></div>
-<div class="wrapper site-footer">
+<footer class="wrapper site-footer">
   <div class="section-main">
     <div class="_2x1grid">
       <div id="w-node-_5bfd54a1-668d-f0fb-ab2d-b9f1527dff85-62acbf34">
@@ -66,4 +66,4 @@ const tel = 'tel:' + String(data.phone).replace(/[^\d+]/g, '');
       <div class="spacer-16"></div>
     </div>
   )}
-</div>
+</footer>
