@@ -64,7 +64,8 @@ Brydon Homes (Reply answers the customer) and a confirmation to the customer. Th
 | Name (Vercel → Environment Variables) | Value |
 | --- | --- |
 | `RESEND_API_KEY` | API key from Resend with *Sending access*. Required. |
-| `CONTACT_TO` | optional: where inquiries go. Default: the email address in the footer |
 | `CONTACT_FROM` | optional: sender. Default: `Brydon Homes <website@brydonhomes.com>` |
+
+Inquiries always go to the email address in the footer (`content/site.json`, editable in `/editor`).
 
 Locally without `RESEND_API_KEY`, nothing is sent: the emails are written to `.email-preview/` instead.

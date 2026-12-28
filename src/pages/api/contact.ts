@@ -75,12 +75,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     message: String(form.get('Project-description') ?? '').trim().slice(0, 5000),
   };
   if (Object.values(q).some((v) => !v) || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(q.email)) {
-    return jsonResponse({ error: 'invalid' }, 400);
+    return jsonResponse({ error: 'invalid' }, 422);
   }
   if (tooMany(clientAddress)) return jsonResponse({ error: 'rate' }, 429);
 
   const business = getDoc('site').footer;
-  const inbox = env('CONTACT_TO') ?? business.email;
+  // Inquiries always go to the email address shown in the footer (content/site.json)
+  const inbox: string = business.email;
 
   try {
     await send({ to: inbox, replyTo: q.email, ...inquiryEmail(q) });
