@@ -2,6 +2,8 @@
 
 interface Photo {
   src: string;
+  /** Small version for the thumbnail strip */
+  thumb?: string;
   width: number;
   height: number;
 }
@@ -47,7 +49,7 @@ if (dialog && !document.documentElement.hasAttribute('data-editing')) {
         b.type = 'button';
         b.setAttribute('aria-label', `Show photo ${n + 1}`);
         const t = document.createElement('img');
-        t.src = p.src;
+        t.src = p.thumb ?? p.src;
         t.alt = '';
         t.loading = 'lazy';
         b.append(t);

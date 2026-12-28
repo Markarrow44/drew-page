@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import EditAdd from '../components/EditAdd.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { orderedProjects, type Docs } from '../lib/content';
-import { text, rich, list, item, image, imgAttrs, src, editing } from '../lib/edit';
+import { text, rich, list, item, image, imgAttrs, src, editing, heroImage, viewerPhoto } from '../lib/edit';
 import { sanitizeRich } from '../lib/sanitize';
 import '../styles/portfolio.css';
 import '../styles/project.css';
@@ -19,8 +19,8 @@ const isEditing = editing(l);
 const related = orderedProjects(docs)
   .filter((x) => x.slug !== slug && docs.portfolio.projects.includes(x.slug))
   .slice(0, 3);
-const coverUrl = src(l, p.cover);
-const galleryJson = JSON.stringify(p.gallery.map((g: any) => ({ ...g, src: src(l, g) })));
+const coverUrl = heroImage(l, p.cover)?.[1];
+const galleryJson = JSON.stringify(p.gallery.map((g: any) => viewerPhoto(l, g)));
 const showNeighborhood = isEditing || p.neighborhood?.text;
 ---
 
@@ -128,7 +128,7 @@ const showNeighborhood = isEditing || p.neighborhood?.text;
             aria-label={`Open photo ${i + 1} of ${p.gallery.length}`}
             {...item(l, i)}
           >
-            <img {...imgAttrs(l, g, `${d}:gallery.${i}`)} srcset={undefined} loading="lazy" />
+            <img {...imgAttrs(l, g, `${d}:gallery.${i}`, '(max-width: 767px) 100vw, 50vw')} loading="lazy" />
           </button>
         ))}
       </div>
@@ -179,7 +179,13 @@ const showNeighborhood = isEditing || p.neighborhood?.text;
         <div class="project-related">
           {related.map(({ slug: s, doc }) => (
             <a href={`/projects/${s}`} class="project-related-card">
-              <div class="project-related-img"><img src={src(l, doc.cover)} alt="" loading="lazy" /></div>
+              <div class="project-related-img">{
+                editing(l) ? (
+                  <img src={src(l, doc.cover)} alt="" loading="lazy" />
+                ) : (
+                  <img {...imgAttrs(l, doc.cover, '', '(max-width: 767px) 100vw, 33vw')} alt="" loading="lazy" />
+                )
+              }</div>
               <div class="spacer-16"></div>
               <div class="category-block small"><div>{doc.category}</div></div>
               <div class="spacer-8"></div>

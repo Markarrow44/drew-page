@@ -4,7 +4,7 @@
   opacity: 1;
   mix-blend-mode: normal;
   background-image: linear-gradient(88deg, #000000b3, #0003),
-    url('https://cdn.prod.website-files.com/693c8636584f99dc0657fe77/696187bd361d122b0ab4d9fa_cas251024_181%203.webp');
+    url('/images/portfolio-hero.webp');
   background-position: 0 0, 50%;
   background-size: auto, cover;
 }

@@ -64,6 +64,13 @@ export function heroImage(l: Locals, img?: Img): [string, string] | undefined {
   return [pick(1080), pick(1440)];
 }
 
+/** Photo for the full-screen viewer: a large version plus a small one for the thumbnail strip */
+export function viewerPhoto(l: Locals, img: Img & Record<string, any>) {
+  const variants = on(l) ? undefined : optimized[img.src]?.variants;
+  const full = variants?.at(-1)?.[0] ?? src(l, img);
+  return { src: full, thumb: variants?.[0][0] ?? full, width: img.width, height: img.height };
+}
+
 /** srcset only applies to the original images, not replaced ones */
 export function srcset(l: Locals, img?: Img): string | undefined {
   if (!img?.srcset) return undefined;

@@ -26,7 +26,7 @@ await rm(OUT, { recursive: true, force: true });
 await Promise.all([OUT, CACHE, path.dirname(MANIFEST)].map((d) => mkdir(d, { recursive: true })));
 
 const manifest = {};
-for (const src of [...found].sort()) {
+async function optimize(src) {
   const file = path.join('public', decodeURIComponent(src));
   try {
     const input = await readFile(file);
@@ -39,7 +39,7 @@ for (const src of [...found].sort()) {
       const name = `${base}-${hash}-${w}.webp`;
       const cached = path.join(CACHE, name);
       if (!(await stat(cached).catch(() => null))) {
-        await writeFile(cached, await sharp(input).rotate().resize(w).webp({ quality: 76, effort: 5 }).toBuffer());
+        await writeFile(cached, await sharp(input).rotate().resize(w).webp({ quality: 76, effort: 4 }).toBuffer());
       }
       await copyFile(cached, path.join(OUT, name));
       variants.push([`/_astro/img/${name}`, w]);
@@ -50,5 +50,11 @@ for (const src of [...found].sort()) {
     console.warn(`optimize-images: skipped ${src}: ${e.message}`);
   }
 }
+const queue = [...found].sort();
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    while (queue.length) await optimize(queue.shift());
+  }),
+);
 await writeFile(MANIFEST, JSON.stringify(manifest));
 console.log(`optimize-images: ${Object.keys(manifest).length} photos ready`);

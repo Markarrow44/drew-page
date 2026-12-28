@@ -7,7 +7,7 @@ import EditAdd from '../components/EditAdd.astro';
 import GalleryIcon from '../components/GalleryIcon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { orderedProjects, type Docs } from '../lib/content';
-import { text, list, item, imgAttrs, src, editing, heroImage } from '../lib/edit';
+import { text, list, item, imgAttrs, editing, heroImage, viewerPhoto } from '../lib/edit';
 import { portfolioSchema } from '../lib/seo';
 import '../styles/portfolio.css';
 
@@ -38,7 +38,7 @@ const shown = orderedProjects(docs).filter((p) => pf.projects.includes(p.slug));
                 <button
                   type="button"
                   class="h-386 gallery-trigger"
-                  data-gallery={JSON.stringify(doc.gallery.map((g: any) => ({ ...g, src: src(l, g) })))}
+                  data-gallery={JSON.stringify(doc.gallery.map((g: any) => viewerPhoto(l, g)))}
                   data-title={doc.title}
                   aria-label={`${pf.galleryLabel}: ${doc.title}, ${doc.gallery.length} photos`}
                 >
