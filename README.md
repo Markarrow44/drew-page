@@ -56,5 +56,15 @@ Locally (no `GITHUB_TOKEN`), Save writes straight to the files in `content/` and
 
 For local development copy `.env.example` to `.env` and fill in `SITE_PASSWORD` and `SESSION_SECRET`.
 
-Note: the contact form is Webflow's native form; it will not deliver submissions outside Webflow hosting.
-Point it at a form service (Formspree, Netlify Forms, etc.) or your own endpoint.
+## Contact form
+
+The form posts to `/api/contact`, which sends two emails through [Resend](https://resend.com): the inquiry to
+Brydon Homes (Reply answers the customer) and a confirmation to the customer. The templates are in `src/lib/emails.ts`.
+
+| Name (Vercel → Environment Variables) | Value |
+| --- | --- |
+| `RESEND_API_KEY` | API key from Resend with *Sending access*. Required. |
+| `CONTACT_TO` | optional: where inquiries go. Default: the email address in the footer |
+| `CONTACT_FROM` | optional: sender. Default: `Brydon Homes <website@brydonhomes.com>` |
+
+Locally without `RESEND_API_KEY`, nothing is sent: the emails are written to `.email-preview/` instead.

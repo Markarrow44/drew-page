@@ -1,6 +1,6 @@
 ---
 import { text, imgAttrs } from '../lib/edit';
-const { data } = Astro.props as { data: any };
+const { data, site } = Astro.props as { data: any; site: any };
 const l = Astro.locals;
 const p = 'home:contact';
 ---
@@ -13,11 +13,12 @@ const p = 'home:contact';
           <div class="spacer-32"></div>
           <p class="is-white lh-160" {...text(l, `${p}.text`)}>{data.text}</p>
           <div class="spacer-24"></div>
-          <div class="w-form">
-            <form id="email-form" name="email-form" data-name="Email Form" method="get" data-wf-page-id="6952fc0c972c39c262acbf34" data-wf-element-id="8982a108-046e-3f7a-0576-2df7c0220ce8">
-              <div class="form-row"><input class="form-field w-node-_42144ce4-77f7-4cb6-580b-2d310ade8f26-62acbf34 w-input" maxlength="256" name="First-Name" data-name="First Name" placeholder="First Name" type="text" id="First-Name" aria-label="First name" required=""><input class="form-field w-node-_0bbc65bc-8477-8703-3b11-d70d1fe45d92-62acbf34 w-input" maxlength="256" name="Last-Name" data-name="Last Name" placeholder="Last Name" type="text" id="Last-Name" aria-label="Last name" required=""></div>
+          <div class="contact-form">
+            <form id="email-form" action="/api/contact" method="post">
+              <div class="contact-extra" aria-hidden="true"><input type="text" name="bh-extra" tabindex="-1" autocomplete="off" /></div>
+              <div class="form-row"><input class="form-field w-node-_42144ce4-77f7-4cb6-580b-2d310ade8f26-62acbf34 w-input" maxlength="256" name="First-Name" data-name="First Name" placeholder="First Name" type="text" id="First-Name" autocomplete="given-name" aria-label="First name" required=""><input class="form-field w-node-_0bbc65bc-8477-8703-3b11-d70d1fe45d92-62acbf34 w-input" maxlength="256" name="Last-Name" data-name="Last Name" placeholder="Last Name" type="text" id="Last-Name" autocomplete="family-name" aria-label="Last name" required=""></div>
               <div class="spacer-24"></div>
-              <div class="form-row"><input class="form-field w-node-_890d3982-e510-7075-6ca0-835e65c9cd9c-62acbf34 w-input" maxlength="256" name="E-Mail" data-name="E-Mail" placeholder="E-Mail" type="email" id="E-Mail" aria-label="Email" required=""><input class="form-field w-node-_890d3982-e510-7075-6ca0-835e65c9cd9d-62acbf34 w-input" maxlength="256" name="Phone" data-name="Phone" placeholder="Phone" type="tel" id="Phone" aria-label="Phone" required=""></div>
+              <div class="form-row"><input class="form-field w-node-_890d3982-e510-7075-6ca0-835e65c9cd9c-62acbf34 w-input" maxlength="256" name="E-Mail" data-name="E-Mail" placeholder="E-Mail" type="email" id="E-Mail" autocomplete="email" aria-label="Email" required=""><input class="form-field w-node-_890d3982-e510-7075-6ca0-835e65c9cd9d-62acbf34 w-input" maxlength="256" name="Phone" data-name="Phone" placeholder="Phone" type="tel" id="Phone" autocomplete="tel" aria-label="Phone" required=""></div>
               <div class="spacer-24"></div>
               <div class="form-row"><select id="Budget-Type" aria-label="Budget" name="Budget-Type" data-name="Budget Type" required="" class="form-field w-node-_5fc3ad51-5f5f-20b8-e6ca-7c079babca9f-62acbf34 w-select">
                   <option value="">Budget Type</option>
@@ -29,19 +30,20 @@ const p = 'home:contact';
                 </select><select id="Property-Types" aria-label="Property type" name="Property-Types" data-name="Property Types" required="" class="form-field w-node-a8382991-0005-7743-53aa-dc62e7ac115b-62acbf34 w-select">
                   <option value="">Property Types</option>
                   <option value="Single-Family Home / Detached House">Single-Family Home / Detached House</option>
-                  <option value="Townhouse ">Townhouse </option>
-                  <option value="Condominium / Apartment Uni">Condominium / Apartment Uni</option>
+                  <option value="Townhouse">Townhouse</option>
+                  <option value="Condominium / Apartment Unit">Condominium / Apartment Unit</option>
                   <option value="Multi-Family Home / Duplex">Multi-Family Home / Duplex</option>
                   <option value="Luxury / Custom Home">Luxury / Custom Home</option>
                 </select></div>
               <div class="spacer-24"></div><textarea required="" placeholder="Project description" maxlength="5000" id="Project-description" aria-label="Project description" name="Project-description" data-name="Project description" class="form-field w-input"></textarea>
-              <div class="spacer-24"></div><button type="submit" data-wait="Please wait..." class="btn is-secondary w-button" {...text(l, `${p}.button`)}>{data.button}</button>
+              <div class="spacer-24"></div><button type="submit" class="btn is-secondary w-button" {...text(l, `${p}.button`)}>{data.button}</button>
             </form>
-            <div class="w-form-done">
+            <div class="contact-done" role="status" tabindex="-1">
               <div {...text(l, `${p}.successMessage`)}>{data.successMessage}</div>
             </div>
-            <div class="w-form-fail">
+            <div class="contact-fail" role="alert">
               <div {...text(l, `${p}.errorMessage`)}>{data.errorMessage}</div>
+              <div>Please try again, or reach us at <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={`tel:${String(site.phone).replace(/[^\d+]/g, '')}`}>{site.phone}</a>.</div>
             </div>
           </div>
           <div class="w-embed">
@@ -60,3 +62,32 @@ color: #1A1A1A;
     </div>
   </div>
 </div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#email-form');
+  if (form && !document.documentElement.hasAttribute('data-editing')) {
+    const box = form.parentElement!;
+    const button = form.querySelector('button')!;
+    const label = button.textContent;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      box.classList.remove('is-failed');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        box.classList.add('is-sent');
+        box.querySelector<HTMLElement>('.contact-done')!.focus();
+      } catch {
+        // What they typed stays in the form so they can try again
+        box.classList.add('is-failed');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>

@@ -88,3 +88,13 @@ html.w-editor [text-split] {
   .site-footer ._2x1grid > * { justify-self: center !important; }
   .site-footer .footer-logo { flex-direction: column; align-items: center; text-align: center; }
 }
+
+/* Contact form: messages after sending, and the hidden spam-trap field */
+.contact-form { margin-bottom: 15px; }
+.contact-extra { position: absolute; left: -9999px; }
+.contact-done, .contact-fail { display: none; margin-top: 16px; padding: 18px 20px; color: var(--white); border-left: 3px solid var(--primary-color); background: #272727; line-height: 160%; }
+.contact-fail { border-left-color: #ff9a8a; }
+.contact-fail a { color: inherit; text-decoration: underline; }
+.contact-done:focus { outline: none; }
+.contact-form.is-sent form { display: none; }
+.contact-form.is-sent .contact-done, .contact-form.is-failed .contact-fail, [data-editing] .contact-done, [data-editing] .contact-fail { display: block; }
